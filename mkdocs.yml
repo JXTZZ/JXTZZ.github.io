@@ -85,6 +85,7 @@ nav:
       - 第 5 课 · Agent 评测与受控对照: translations/agent/lesson5.md
       - 第 6 课 · 监督微调与训练标签: translations/agent/lesson6.md
       - 第 7 课 · 可验证奖励、GRPO 与 DPO: translations/agent/lesson7.md
+      - 第 8 课 · 限时编码与综合复盘: translations/agent/lesson8.md
     - 机器人操作 · 中文讲义:
       - translations/robotic-manipulation/index.md
       - 全书目录与前言: translations/robotic-manipulation/preface.md

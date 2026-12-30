@@ -132,6 +132,7 @@ body { caret-color: var(--md-typeset-a-color); scrollbar-color: var(--note-borde
 .site-colophon strong { font-family: var(--font-display); font-size: 24px; color: var(--md-default-fg-color); }
 .site-colophon nav { display: flex; flex-wrap: wrap; gap: var(--space-5); }
 .site-colophon a { min-height: 44px; display: inline-flex; align-items: center; color: var(--md-typeset-a-color); }
+.hero-actions .md-button--primary:focus,
 a:focus-visible, button:focus-visible, input:focus-visible, label:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 4px; transition: none; }
 .md-header__button:focus-visible, .md-search__output:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 4px; }
 .header-control-focus { display: block; cursor: pointer; }

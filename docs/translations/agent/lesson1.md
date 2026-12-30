@@ -1,6 +1,7 @@
 ---
 title: 第 1 课 · 工具调用与 Agent 循环
 description: 两件商品需要多少运费？要先确认库存，再把单件重量换成总重量。沿着这个请求，我们会写出一个能自己决定何时停下的工具运行器。
+date: '2026-12-30'
 layout: article
 tags: [Agent, Python, 工程实践]
 ---
@@ -54,7 +55,7 @@ LLM 擅长把「帮我看看 R07 会议室还有没有空位」转换成可执�
 
 **推演练习**　先把上面四份输入各写出「是否允许分派、由哪层负责」。再假设用户只说「查会议室」，比较主动问房间号与先传空对象再等校验错误的轨迹。建议用 35 分钟学习讲义和示例，20 分钟自己推演并写出一份工具契约。
 
-## 1.2　一次调用如何闭合（65 分钟）
+## 1.2　一次调用如何闭合（65 分钟） { #review-target }
 
 **学习目标**　能手推从模型动作到下一次模型响应的完整过程，懂得保存消息历史、按调用 ID 回传成功与错误，并区分提供商协议和内部表示。对应 Reading R2，以及 R1 Ring 1 的响应处理部分。
 
@@ -78,7 +79,7 @@ assistant  answer(text="R07 还有 4 个空位。")
 | 参数合法，查询成功           | 向模型返回同 ID 的数据            | 是                       |
 | 调用 ID 缺失或在本次运行重复 | 本地停止并记录 `protocol_error` | 否，针对有问题的那次动作 |
 
-Claude Messages API 使用 `assistant` 消息中的 `tool_use.id` 表示调用。在紧随其后的 `user` 消息中放 `tool_result` block，令 `tool_use_id` 等于原值。客户端工具失败可用 `is_error: true`，并附能指导下一步的简短原因。一个响应里若有多个客户端调用，按文档把每个结果放进同一条紧接的结果消息，且结果 blocks 先于其中的文本。本周离线模型每次只产生一个动作。骨架的 `role: "tool"` 和 `call_id` 是本地表示，对接 Claude 时逐项映射，原生响应中的 `assistant.content` 应完整回放。生产 API 的 `end_turn`、截断等 `stop_reason` 要各自解释，本周的 `answer` 和 `clarify` 是 Mock 动作类型。 [Claude Handle tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls)
+Claude Messages API 使用 `assistant` 消息中的 `tool_use.id` 表示调用。在紧随其后的 `user` 消息中放 `tool_result` block，令 `tool_use_id` 等于原值。客户端工具失败可用 `is_error: true`，并附能指导下一步的简短原因。一个响应里若有多个客户端调用，按文档把每个结果放进同一条紧接的结果消息，且结果 blocks 先于其中的文本。本周离线模型每次只产生一个动作。本地练习的 `role: "tool"` 和 `call_id` 是本地表示，对接 Claude 时逐项映射，原生响应中的 `assistant.content` 应完整回放。生产 API 的 `end_turn`、截断等 `stop_reason` 要各自解释，本周的 `answer` 和 `clarify` 是 Mock 动作类型。 [Claude Handle tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls)
 
 同一例子在 Claude 的下一次请求中，`messages` 的末两条会是下面这样。前面的用户提问仍在数组中。
 
@@ -180,7 +181,7 @@ def run_agent(question: str, model: Model, registry: Registry, *, max_steps: int
 
 ### 操作步骤与验收
 
-1. **15 分钟，完成 `validate_input`。** 输入先检查是否为对象，再检查 `required`、`additionalProperties: false`、已有字段的 `string` 或 `integer` 类型。关键词以骨架测试中的扁平对象 Schema 为准，整数采用第 1 讲的本地约定。合法时返回 `None`。
+1. **15 分钟，完成 `validate_input`。** 输入先检查是否为对象，再检查 `required`、`additionalProperties: false`、已有字段的 `string` 或 `integer` 类型。关键词以配套测试中的扁平对象 Schema 为准，整数采用第 1 讲的本地约定。合法时返回 `None`。
 2. **15 分钟，完成 `execute_call`。** 先在注册表查名称，找到后检查实参。检查通过才调用 handler。按输入输出表组装同 ID 的结果，用 `Mock.assert_not_called()` 确认坏参数未执行。
 3. **30 分钟，完成 `run_agent` 的基本循环。** 先让直接回答测试通过。再让 Mock 出一次 `tool_call`，检查测试中的 `after_result`。把调用和结果放入历史后再次请求模型。Lab 的验收集中在直接回答与一轮往返，保留 `max_steps` 参数供后续加固。
 
@@ -192,7 +193,7 @@ def run_agent(question: str, model: Model, registry: Registry, *, max_steps: int
 
 ### H1　区分输入错误与工具失败（40 分钟）
 
-扩展 `validate_input(schema, arguments) -> str | None` 和 `execute_call(call, registry) -> tuple[JsonObject, bool]`。样例工具 `check_items` 接受 `quantity` 和 `size`，前者为整数且 `minimum: 1`，后者应在 `enum: ["small", "large"]` 之内。通用验证器根据注册信息解释 `minimum` 和 `enum`，也应兼容未声明这些关键字的 Lab 工具。保留原来的错误码与短消息。handler 抛出骨架中的 `ToolFailure(code, message)` 时，保留该错误码和消息并返回同 ID 的错误，将 `executed` 记为 `True`。一般 Python 程序错误可直接暴露，便于定位实现问题。
+扩展 `validate_input(schema, arguments) -> str | None` 和 `execute_call(call, registry) -> tuple[JsonObject, bool]`。样例工具 `check_items` 接受 `quantity` 和 `size`，前者为整数且 `minimum: 1`，后者应在 `enum: ["small", "large"]` 之内。通用验证器根据注册信息解释 `minimum` 和 `enum`，也应兼容未声明这些关键字的 Lab 工具。保留原来的错误码与短消息。handler 抛出参考实现中的 `ToolFailure(code, message)` 时，保留该错误码和消息并返回同 ID 的错误，将 `executed` 记为 `True`。一般 Python 程序错误可直接暴露，便于定位实现问题。
 
 | 输入或工具行为                                                      | 预期                                                           |
 | ------------------------------------------------------------------- | -------------------------------------------------------------- |

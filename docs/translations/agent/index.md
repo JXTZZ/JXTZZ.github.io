@@ -39,8 +39,10 @@ hide: [navigation, toc, footer]
 
 <a class="course-chapter" href="lesson7/"><span class="course-chapter__number">07</span><span class="course-chapter__title">可验证奖励、GRPO 与 DPO</span></a>
 
+<a class="course-chapter" href="lesson8/"><span class="course-chapter__number">08</span><span class="course-chapter__title">限时编码与综合复盘</span></a>
+
 </div>
 
 ## 怎样使用配套代码
 
-下载博客仓库后进入 `docs/translations/agent`，按各课命令进入对应目录。每课附可运行的参考实现，建议复制一份，按题目给出的接口清空待练习函数，再先读测试、独立实现、对照参考答案。实验中的库存、预约、日历和模型行为均为模拟数据。
+下载[博客仓库源码](https://github.com/JXTZZ/JXTZZ.github.io)后进入 `docs/translations/agent`，按各课命令进入对应目录。每课附可运行的参考实现，建议复制一份，按题目给出的接口清空待练习函数，依次阅读测试、独立实现、对照参考答案。实验中的库存、预约、日历和模型行为均为模拟数据。

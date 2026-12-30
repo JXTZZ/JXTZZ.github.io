@@ -1,6 +1,7 @@
 ---
 title: 第 4 课 · API 超时、重试与幂等
 description: 一次有效确认可以触发一次预约。假如服务端刚写完数据库，客户端就超时了，助手还敢再发一次请求吗？
+date: '2026-12-30'
 layout: article
 tags: [Agent, Python, 工程实践]
 ---
@@ -134,7 +135,7 @@ with TestClient(app) as client:
 
 TestClient 把请求交给进程内的应用，仍会经过路由、请求校验和响应编码。它让我们省去启动监听端口的步骤。等到要研究电话为什么断掉时，还得专门安排一次故障。[FastAPI Testing](https://fastapi.tiangolo.com/tutorial/testing/#using-testclient)
 
-## 4.2　电话挂断以前，预约办好了吗
+## 4.2　电话挂断以前，预约办好了吗 { #review-target }
 
 *第 2 讲 · 55 分钟。能分别从客户端和数据库的角度推演超时，写出有停止条件的重试策略。对应 R3。*
 
@@ -306,7 +307,7 @@ py=python3
 "$py" -B -m unittest -v test_booking.Lab
 ```
 
-在其他机器上可用独立虚拟环境复现实验。依赖版本为 `fastapi==0.116.1`、`pydantic==2.11.7`、`httpx==0.28.1`。安装后将 py 指向该环境的解释器即可。测试用 unittest 启动，SQLite 随 Python 提供。初次运行出现失败或 `NotImplementedError` 是预期现象。
+在其他机器上可用独立虚拟环境复现实验。依赖版本为 `fastapi==0.116.1`、`pydantic==2.11.7`、`httpx==0.28.1`。安装后将 py 指向该环境的解释器即可。测试用 unittest 启动，SQLite 随 Python 提供。参考版应通过测试。练习时先清空副本里的待实现函数，用失败用例确认测试覆盖了对应行为。
 
 **第一步，10 分钟。** 在 [booking.py](w4_starter/booking.py) 找到 `create_app`。请求键已经声明为必填 Header，只允许 1 至 64 个英文字母、数字、下划线或短横线。Lab 用 `preview=True` 练习校验。这个分支生成临时回执，预约表始终为空。正式项目使用默认模式。
 
