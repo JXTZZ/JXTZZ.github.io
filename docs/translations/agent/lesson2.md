@@ -394,4 +394,4 @@ assert rrf([[], []], 3) == []
 
 ---
 
-[上一课　工具调用与 Agent 循环](lesson1.md) · [课程概览](index.md)
+[上一课　工具调用与 Agent 循环](lesson1.md) · [课程概览](index.md) · [下一课　多轮状态与上下文](lesson3.md)

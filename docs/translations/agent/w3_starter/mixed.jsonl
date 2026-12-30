@@ -1,0 +1,4 @@
+{"sid":"A","text":"约东馆。","patch":{"place":"东馆"}}
+{"sid":"B","text":"12 月 24 日西馆，确认。","patch":{"date":"2026-12-24","place":"西馆","confirm":true}}
+{"sid":"A","text":"12 月 25 日。","patch":{"date":"2026-12-25"}}
+{"sid":"B","text":"还是西馆。","patch":{"place":"西馆"}}

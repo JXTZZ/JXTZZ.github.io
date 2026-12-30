@@ -29,6 +29,8 @@ hide: [navigation, toc, footer]
 
 <a class="course-chapter" href="lesson2/"><span class="course-chapter__number">02</span><span class="course-chapter__title">RAG、BM25 与引用</span></a>
 
+<a class="course-chapter" href="lesson3/"><span class="course-chapter__number">03</span><span class="course-chapter__title">多轮状态与上下文</span></a>
+
 </div>
 
 ## 怎样使用配套代码
