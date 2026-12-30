@@ -27,6 +27,8 @@ hide: [navigation, toc, footer]
 
 <a class="course-chapter" href="lesson1/"><span class="course-chapter__number">01</span><span class="course-chapter__title">工具调用与 Agent 循环</span></a>
 
+<a class="course-chapter" href="lesson2/"><span class="course-chapter__number">02</span><span class="course-chapter__title">RAG、BM25 与引用</span></a>
+
 </div>
 
 ## 怎样使用配套代码

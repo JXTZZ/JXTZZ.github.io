@@ -347,4 +347,4 @@ python3 -B replay.py --replay traces.jsonl
 
 ---
 
-[课程概览](index.md)
+[课程概览](index.md) · [下一课　RAG、BM25 与引用](lesson2.md)

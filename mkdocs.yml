@@ -79,6 +79,7 @@ nav:
     - Agent 工程实践:
       - translations/agent/index.md
       - 第 1 课 · 工具调用与 Agent 循环: translations/agent/lesson1.md
+      - 第 2 课 · RAG、BM25 与引用: translations/agent/lesson2.md
     - 机器人操作 · 中文讲义:
       - translations/robotic-manipulation/index.md
       - 全书目录与前言: translations/robotic-manipulation/preface.md
