@@ -31,6 +31,8 @@ hide: [navigation, toc, footer]
 
 <a class="course-chapter" href="lesson3/"><span class="course-chapter__number">03</span><span class="course-chapter__title">多轮状态与上下文</span></a>
 
+<a class="course-chapter" href="lesson4/"><span class="course-chapter__number">04</span><span class="course-chapter__title">API 超时、重试与幂等</span></a>
+
 </div>
 
 ## 怎样使用配套代码

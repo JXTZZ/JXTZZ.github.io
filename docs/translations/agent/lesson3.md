@@ -466,4 +466,4 @@ python3 -B -m unittest -v test_booking
 
 ---
 
-[上一课　RAG、BM25 与引用](lesson2.md) · [课程概览](index.md)
+[上一课　RAG、BM25 与引用](lesson2.md) · [课程概览](index.md) · [下一课　API 超时、重试与幂等](lesson4.md)
