@@ -1,6 +1,6 @@
 # LoTusY · 学习与研究笔记
 
-记录具身智能、论文阅读、课程翻译与工程实践。
+记录具身智能、论文阅读、课程学习与工程实践。
 
 [访问博客](https://jxtzz.github.io/)
 
@@ -17,7 +17,7 @@ python -m venv .venv
 ## 内容目录
 
 - `docs/papers/`：论文阅读
-- `docs/translations/`：课程翻译
+- `docs/translations/`：课程学习
 - `docs/deep-learning/`：理论基础
 - `docs/engineering/`：工程实践
 - `docs/journal/`：学习记录

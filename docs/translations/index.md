@@ -1,20 +1,25 @@
 ---
-title: 课程翻译
+title: 课程学习
 hide:
 - toc
-description: MIT《机器人操作》中文讲义与斯坦福 CS146S《现代软件开发者》课程作业中文译稿。
+description: 原创 Agent 工程实践、MIT 机器人操作中文讲义与斯坦福 CS146S 作业译稿。
 layout: collection
 ---
 
 <div class="collection-intro" markdown>
 
-# 课程翻译 { #_1 }
+# 课程学习 { #_1 }
 
-MIT 机器人操作讲义与斯坦福 CS146S 作业中文译稿，保留原文来源，按章节与周次阅读。
+按课程阅读原创教程、学习笔记和中文译稿。每门课都有独立目录，可从感兴趣的章节开始。
 
 </div>
 
 <div class="translation-shelves">
+
+<a class="translation-shelf" href="agent/">
+<div class="shelf-cover" aria-hidden="true"><span>Agent<br>Engineering</span><span class="cover-bottom">工具 / 评测 / 训练</span></div>
+<div class="shelf-copy"><h2>Agent 工程实践</h2><p class="shelf-author">LoTusY / 原创课程</p><p>从一次工具调用到一套可复查的评测，跟着预约助手做八次实验。</p><span class="shelf-scope">Python · 八课学习路线</span><span class="text-link shelf-link">打开课程</span></div>
+</a>
 
 <a class="translation-shelf" href="robotic-manipulation/">
 <div class="shelf-cover" aria-hidden="true"><span>Robotic<br>Manipulation</span><span class="cover-bottom">感知 / 规划 / 控制</span></div>

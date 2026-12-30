@@ -1,6 +1,6 @@
 ---
 title: 首页
-description: LoTusY 的个人学习与研究笔记，记录具身智能、论文阅读、MIT 课程翻译与工程实践。
+description: LoTusY 的个人学习与研究笔记，记录具身智能、论文阅读、课程学习与工程实践。
 hide:
   - navigation
   - toc
@@ -50,7 +50,7 @@ Russ Tedrake 的 MIT 机器人操作讲义。沿着感知、规划与控制，�
 
 [从前言开始](translations/robotic-manipulation/preface.md#preface)
 
-[浏览全部课程翻译](translations/index.md)
+[浏览全部课程学习](translations/index.md)
 
 </div>
 </section>
