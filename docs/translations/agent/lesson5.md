@@ -466,4 +466,4 @@ python3 -B evaluate.py holdout
 
 ---
 
-[上一课　API 超时、重试与幂等](lesson4.md) · [课程概览](index.md)
+[上一课　API 超时、重试与幂等](lesson4.md) · [课程概览](index.md) · [下一课　监督微调与训练标签](lesson6.md)

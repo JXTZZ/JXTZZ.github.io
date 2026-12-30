@@ -1,0 +1,18 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "room_status",
+      "description": "查询给定日期和馆区的研讨室是否可约。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "day": {"type": "string", "format": "date"},
+          "place": {"type": "string", "enum": ["东馆", "西馆"]}
+        },
+        "required": ["day", "place"],
+        "additionalProperties": false
+      }
+    }
+  }
+]

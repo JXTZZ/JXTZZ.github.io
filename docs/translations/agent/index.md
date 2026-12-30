@@ -35,6 +35,8 @@ hide: [navigation, toc, footer]
 
 <a class="course-chapter" href="lesson5/"><span class="course-chapter__number">05</span><span class="course-chapter__title">Agent 评测与受控对照</span></a>
 
+<a class="course-chapter" href="lesson6/"><span class="course-chapter__number">06</span><span class="course-chapter__title">监督微调与训练标签</span></a>
+
 </div>
 
 ## 怎样使用配套代码
