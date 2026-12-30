@@ -1,0 +1,5239 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="评测中最有用的失败轨迹，拿来微调前往往最需要修改。沿着一次查询，从原始对话追到训练时真正计分的位置。">
+      
+      
+        <meta name="author" content="LoTusY">
+      
+      
+        <link rel="canonical" href="https://jxtzz.github.io/translations/agent/lesson6/">
+      
+      
+        <link rel="prev" href="../lesson5/">
+      
+      
+        <link rel="next" href="../lesson7/">
+      
+      
+      <link rel="icon" href="../../../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.21">
+    
+    
+      
+        <title>第 6 课 · 监督微调与训练标签 - LoTusY</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.2a3383ac.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  
+  <meta name="site-version" content="dbd1385fafa0ab230b377b0a8c4a58137cb443d3">
+  <link rel="stylesheet" href="../../../stylesheets/tokens.css?v=dbd1385fafa0ab230b377b0a8c4a58137cb443d3">
+  <link rel="stylesheet" href="../../../stylesheets/extra.css?v=dbd1385fafa0ab230b377b0a8c4a58137cb443d3">
+  <script defer src="../../../javascripts/navigation.js?v=dbd1385fafa0ab230b377b0a8c4a58137cb443d3"></script>
+  
+    <link rel="stylesheet" href="../../../stylesheets/reader.css?v=dbd1385fafa0ab230b377b0a8c4a58137cb443d3">
+    <script defer src="../../../javascripts/reader.js?v=dbd1385fafa0ab230b377b0a8c4a58137cb443d3"></script>
+  
+  
+    <link rel="stylesheet" href="../../../stylesheets/course.css?v=dbd1385fafa0ab230b377b0a8c4a58137cb443d3">
+  
+  
+    <script src="../../../javascripts/mathjax.js?v=dbd1385fafa0ab230b377b0a8c4a58137cb443d3"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+  
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#6" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="LoTusY" class="md-header__button md-logo" aria-label="LoTusY" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <a class="md-ellipsis header-home-link" href="../../.." aria-label="LoTusY · 回到首页" title="LoTusY · 回到首页">
+            LoTusY
+          </a>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第 6 课 · 监督微调与训练标签
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/JXTZZ/JXTZZ.github.io" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    JXTZZ / Notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  课程学习
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../papers/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  论文阅读
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../deep-learning/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  理论基础
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../engineering/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  工程实践
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../journal/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  学习日志
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../about/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  关于
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="LoTusY" class="md-nav__button md-logo" aria-label="LoTusY" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    LoTusY
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/JXTZZ/JXTZZ.github.io" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    JXTZZ / Notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    首页
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    课程学习
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            课程学习
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Agent 工程实践
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            Agent 工程实践
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lesson1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 1 课 · 工具调用与 Agent 循环
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lesson2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 2 课 · RAG、BM25 与引用
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lesson3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 3 课 · 多轮状态与上下文
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lesson4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 4 课 · API 超时、重试与幂等
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lesson5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 5 课 · Agent 评测与受控对照
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    第 6 课 · 监督微调与训练标签
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 6 课 · 监督微调与训练标签
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#61" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 把一次值班经过写成一道练习
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.1 把一次值班经过写成一道练习">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      先找一份值得模仿的记录
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      谁说了哪一句话
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      配得上号，还要说得通
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#62" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 模型究竟读到了哪些字
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.2 模型究竟读到了哪些字">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      一份很容易漏掉的申请单
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      模板排好版，分词器才开始工作
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      训练时写到哪儿，提问时又写到哪儿
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      在排版时留下记号
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#review-target" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3 下一道题，出在哪个位置
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.3 下一道题，出在哪个位置">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      一次把两道题都做完
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      一张只有六列的小纸条
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      哪些概率值得平均
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      把纸条换回真的值班记录
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#64" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4 延伸阅读
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#65" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.5 讨论
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#66-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.6 实验 Lab
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.6 实验 Lab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#60" class="md-nav__link">
+    <span class="md-ellipsis">
+      检查交给助手的示范（60 分钟）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#67-homework" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.7 作业 Homework
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.7 作业 Homework">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#h1-35" class="md-nav__link">
+    <span class="md-ellipsis">
+      H1 究竟该给哪一列写标签（35 分钟）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#h2-55" class="md-nav__link">
+    <span class="md-ellipsis">
+      H2 掩码和标签一起错了怎么办（55 分钟）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#68-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.8 项目 Project
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.8 项目 Project">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#project-overview-a6" class="md-nav__link">
+    <span class="md-ellipsis">
+      Project Overview A6 工具调用训练样本检查
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      Requirements 这批记录怎样选
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Implementation 把三个检查接起来
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#evaluation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Evaluation 哪些结果算通过
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      选做 一次小规模微调对照
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#69" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.9 复习与验收
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.9 复习与验收">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      掌握 Checklist
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      面试练习
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      一周学习安排
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lesson7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 7 课 · 可验证奖励、GRPO 与 DPO
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lesson8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 8 课 · 限时编码与综合复盘
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../robotic-manipulation/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    机器人操作 · 中文讲义
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            机器人操作 · 中文讲义
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robotic-manipulation/preface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    全书目录与前言
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robotic-manipulation/introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 1 章 · 引言
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robotic-manipulation/robot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 2 章 · 先给你准备一个机器人
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robotic-manipulation/pick-and-place/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 3 章 · 基本的抓取与放置
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robotic-manipulation/pose-estimation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 4 章 · 基于几何的位姿估计
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robotic-manipulation/bin-picking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 5 章 · 箱内抓取
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robotic-manipulation/motion-planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 6 章 · 运动规划
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robotic-manipulation/mobile-manipulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 7 章 · 移动操作
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robotic-manipulation/manipulator-control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 8 章 · 机械臂控制
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robotic-manipulation/object-detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 9 章 · 物体检测与分割
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robotic-manipulation/deep-perception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 10 章 · 面向操作任务的深度感知
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robotic-manipulation/reinforcement-learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 11 章 · 强化学习
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robotic-manipulation/soft-robots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 12 章 · 软体机器人与触觉感知
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robotic-manipulation/spatial-algebra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    附录 A · 空间代数
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robotic-manipulation/drake/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    附录 B · Drake
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robotic-manipulation/drakegym/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    附录 C · DrakeGym 环境
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robotic-manipulation/manipulation-station/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    附录 D · 搭建自己的机器人操作工作站
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robotic-manipulation/miscellaneous/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    附录 E · 其他事项
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../cs146s/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    CS146S · 现代软件开发者
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4" id="__nav_2_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            CS146S · 现代软件开发者
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cs146s/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    课程说明与环境准备
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_3" id="__nav_2_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    第 1 周 · 调用轨迹分析
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            第 1 周 · 调用轨迹分析
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cs146s/week1/assignment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    作业说明
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cs146s/week1/writeup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    作答模板
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_4" id="__nav_2_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    第 2 周 · MCP 服务器
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            第 2 周 · MCP 服务器
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cs146s/week2/assignment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    作业说明
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cs146s/week2/writeup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    作答模板
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_5" id="__nav_2_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    第 3 周 · 编写 Skill
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            第 3 周 · 编写 Skill
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cs146s/week3/assignment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    作业说明
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cs146s/week3/writeup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    作答模板
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_6" id="__nav_2_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    第 4 周 · 仓库指引
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            第 4 周 · 仓库指引
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cs146s/week4/assignment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    作业说明
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cs146s/week4/writeup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    作答模板
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4_7" id="__nav_2_4_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    第 5 周 · Agent 就绪度
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            第 5 周 · Agent 就绪度
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cs146s/week5/assignment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    作业说明
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cs146s/week5/writeup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    作答模板
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../papers/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    论文阅读
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            论文阅读
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../papers/action100m/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Action100M：亿级层次视频动作数据
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../papers/race/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RACE：让 VLA 更可靠地执行长动作片段
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../papers/ghost/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    GHOST：单目视频中的手与物体交互重建
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../papers/egoinfinity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    EgoInfinity：互联网视频到机器人动作
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../papers/orion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ORION：单视频开放世界模仿
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../papers/openvla/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    OpenVLA：视觉语言动作模型
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../papers/octo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Octo：通用机器人策略
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../papers/dp3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    3D Diffusion Policy：三维策略学习
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../papers/spot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SPOT：从人类演示学习物体轨迹
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../papers/aloha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ALOHA Unleashed：双臂灵巧操作
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../papers/spot-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SPOT：概念与阅读随记
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../papers/robotok/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RoboTok：互联网示范检索
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../papers/pi0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    π₀：Flow Matching 与机器人控制
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../papers/lit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    LIT：视觉—动作分布外泛化
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../papers/library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    论文资料库
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../deep-learning/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    理论基础
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            理论基础
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../deep-learning/Linear_Regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    线性回归
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../deep-learning/Softmax_Regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Softmax 回归
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../deep-learning/MLP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    多层感知机
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../deep-learning/Computational_Graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    计算图与反向传播
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../deep-learning/Weight_Decay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    权重衰减
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../deep-learning/Dropout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Dropout
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../deep-learning/attention/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    注意力机制
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../deep-learning/base/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    深度学习计算
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../deep-learning/cv-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    计算机视觉学习路线
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../engineering/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    工程实践
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            工程实践
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engineering/tensor-inplace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tensor 原地操作与内存
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engineering/tensor-operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    张量维度与求和
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engineering/image-to-arkts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Image-to-ArkTS 项目记录
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../engineering/hello-agents/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Hello-Agents 学习笔记
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            Hello-Agents 学习笔记
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engineering/hello-agents/introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 1 章 · 初识智能体
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engineering/hello-agents/history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 2 章 · 智能体发展史
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engineering/hello-agents/llm-foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 3 章 · 大语言模型基础
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engineering/hello-agents/classic-agent-patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 4 章 · 智能体经典范式构建
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engineering/hello-agents/low-code-platforms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 5 章 · 低代码平台
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engineering/hello-agents/agent-frameworks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 6 章 · 框架开发实践
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engineering/hello-agents/build-your-own-framework/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 7 章 · 构建智能体框架
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engineering/hello-agents/memory-and-retrieval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 8 章 · 记忆与检索
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engineering/hello-agents/context-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 9 章 · 上下文工程
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engineering/hello-agents/communication-protocols/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 10 章 · 智能体通信协议
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engineering/hello-agents/agentic-rl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 11 章 · Agentic-RL
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engineering/hello-agents/evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 12 章 · 智能体性能评估
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engineering/hello-agents/travel-assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 13 章 · 智能旅行助手
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engineering/hello-agents/deep-research/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 14 章 · 深度研究智能体
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engineering/hello-agents/cyber-town/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 15 章 · 构建赛博小镇
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../engineering/hello-agents/project-delivery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第 16 章 · 项目交付
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../journal/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    学习日志
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            学习日志
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../journal/2026-10-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    GitHub 克隆失败排查：从认证报错定位到地址重写
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../journal/2026-09-22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    从关节角到末端位姿：正运动学与标准 DH 参数法
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../journal/2026-09-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ReWeight 与 OpenResearch 阅读记录
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../journal/2026-09-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL 离线安装与 Miniconda 初始化记录
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../journal/2026-09-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    从语义动作到对象交互：Show-Harness 与 ORION
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../journal/2026-09-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Python 堆与 heapq：怎样维护当前最值
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../journal/2026-09-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RoboSPA 与 Snipaste 自启排障
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../journal/2026-09-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    论文速记与 WSL 网络配置
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../journal/2026-09-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    具身智能阅读周记：数据、空间表示与动作生成
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    关于
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#61" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 把一次值班经过写成一道练习
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.1 把一次值班经过写成一道练习">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      先找一份值得模仿的记录
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      谁说了哪一句话
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      配得上号，还要说得通
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#62" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 模型究竟读到了哪些字
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.2 模型究竟读到了哪些字">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      一份很容易漏掉的申请单
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      模板排好版，分词器才开始工作
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      训练时写到哪儿，提问时又写到哪儿
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      在排版时留下记号
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#review-target" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3 下一道题，出在哪个位置
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.3 下一道题，出在哪个位置">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      一次把两道题都做完
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      一张只有六列的小纸条
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      哪些概率值得平均
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      把纸条换回真的值班记录
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#64" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4 延伸阅读
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#65" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.5 讨论
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#66-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.6 实验 Lab
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.6 实验 Lab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#60" class="md-nav__link">
+    <span class="md-ellipsis">
+      检查交给助手的示范（60 分钟）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#67-homework" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.7 作业 Homework
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.7 作业 Homework">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#h1-35" class="md-nav__link">
+    <span class="md-ellipsis">
+      H1 究竟该给哪一列写标签（35 分钟）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#h2-55" class="md-nav__link">
+    <span class="md-ellipsis">
+      H2 掩码和标签一起错了怎么办（55 分钟）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#68-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.8 项目 Project
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.8 项目 Project">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#project-overview-a6" class="md-nav__link">
+    <span class="md-ellipsis">
+      Project Overview A6 工具调用训练样本检查
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      Requirements 这批记录怎样选
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Implementation 把三个检查接起来
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#evaluation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Evaluation 哪些结果算通过
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      选做 一次小规模微调对照
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#69" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.9 复习与验收
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.9 复习与验收">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      掌握 Checklist
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      面试练习
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      一周学习安排
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset" data-page-layout="article">
+                
+  <noscript>
+    <nav class="noscript-nav" aria-label="全站导航">
+      <a href="../../..">首页</a>
+      <a href="../../">课程学习</a>
+      <a href="../../../papers/">论文阅读</a>
+      <a href="../../../deep-learning/">理论基础</a>
+      <a href="../../../engineering/">工程实践</a>
+      <a href="../../../journal/">学习日志</a>
+      <a href="../../../about/">关于</a>
+    </nav>
+  </noscript>
+  
+                  
+
+
+  
+  
+
+
+<div class="reader-kicker">Agent Engineering / 06</div>
+
+<h1 id="6">第 6 课　监督微调与训练标签<a class="headerlink" href="#6" title="Permanent link">&para;</a></h1><div class="article-meta"><time datetime="2026-12-30">记录 2026-12-30</time><span class="article-tag">Agent</span><span class="article-tag">Python</span><span class="article-tag">工程实践</span></div><details class="mobile-toc"><summary>本页目录<span aria-hidden="true">展开 / 收起</span></summary><nav aria-label="本页目录"><ul><li><a href="#61">6.1 把一次值班经过写成一道练习</a><ul><li><a href="#_1">先找一份值得模仿的记录</a></li><li><a href="#_2">谁说了哪一句话</a></li><li><a href="#_3">配得上号，还要说得通</a></li></ul></li><li><a href="#62">6.2 模型究竟读到了哪些字</a><ul><li><a href="#_4">一份很容易漏掉的申请单</a></li><li><a href="#_5">模板排好版，分词器才开始工作</a></li><li><a href="#_6">训练时写到哪儿，提问时又写到哪儿</a></li><li><a href="#_7">在排版时留下记号</a></li></ul></li><li><a href="#review-target">6.3 下一道题，出在哪个位置</a><ul><li><a href="#_8">一次把两道题都做完</a></li><li><a href="#_9">一张只有六列的小纸条</a></li><li><a href="#_10">哪些概率值得平均</a></li><li><a href="#_11">把纸条换回真的值班记录</a></li></ul></li><li><a href="#64">6.4 延伸阅读</a></li><li><a href="#65">6.5 讨论</a></li><li><a href="#66-lab">6.6 实验 Lab</a><ul><li><a href="#60">检查交给助手的示范（60 分钟）</a></li></ul></li><li><a href="#67-homework">6.7 作业 Homework</a><ul><li><a href="#h1-35">H1 究竟该给哪一列写标签（35 分钟）</a></li><li><a href="#h2-55">H2 掩码和标签一起错了怎么办（55 分钟）</a></li></ul></li><li><a href="#68-project">6.8 项目 Project</a><ul><li><a href="#project-overview-a6">Project Overview A6 工具调用训练样本检查</a></li><li><a href="#requirements">Requirements 这批记录怎样选</a></li><li><a href="#implementation">Implementation 把三个检查接起来</a></li><li><a href="#evaluation">Evaluation 哪些结果算通过</a></li><li><a href="#_12">选做 一次小规模微调对照</a></li></ul></li><li><a href="#69">6.9 复习与验收</a><ul><li><a href="#checklist">掌握 Checklist</a></li><li><a href="#_13">面试练习</a></li></ul></li><li><a href="#_14">一周学习安排</a></li></ul></nav></details>
+<p><a href="../">课程概览</a> · <a href="../w6_starter/audit.py">参考实现</a></p>
+<p>评测中最有用的失败轨迹，拿来微调前往往最需要修改。沿着一次查询，从原始对话追到训练时真正计分的位置。</p>
+<p>想一想，如果模型要学会根据回执作答，是否也要学着生成回执？把 S01 的 210 个非填充位置拆开看，只有调用的 44 个位置和答复的 11 个位置需要直接监督。第 180 列的工具观察必须留作上下文，却不能算进分母。</p>
+<p>令 <span class="arithmatex">\(I\)</span> 收集下标至少为 1 且标签未被忽略的位置。用这个式子检查后文的逐列推导。</p>
+<div class="arithmatex">\[
+L=-\frac{1}{|I|}\sum_{i\in I}\log p_\theta(x_i\mid x_{&lt;i})
+\]</div>
+<p><strong>复现实验前</strong>　先在独立环境安装下文列出的依赖版本。第一次准备缓存时，在联网环境运行以下代码。后续编码器只读本地缓存，无需下载模型权重。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoTokenizer</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="s2">"Qwen/Qwen1.5-0.5B-Chat"</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">revision</span><span class="o">=</span><span class="s2">"4d14e384a4b037942bb3f3016665157c8bcb70ea"</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span>
+</code></pre></div>
+<p>图书馆来了一个新同学，打算接替你值班。你想教他怎样回答有关研讨室的问题，恰好手边留着一份昨天的值班记录。</p>
+<blockquote>
+<p><strong>读者</strong>　2027 年 1 月 14 日东馆还有研讨室吗？</p>
+<p><strong>值班同学</strong>　在电脑上选了东馆，把日期填成 1 月 14 日，按下查询键。</p>
+<p><strong>电脑</strong>　有空房间。</p>
+<p><strong>值班同学</strong>　东馆当天还有可约的研讨室。</p>
+</blockquote>
+<p>假如请你拿这张纸给新同学出题，你会把哪几行遮住呢？</p>
+<p>我想我会先把第一行以下的内容都遮住，问他接下来打算做什么。等他把查询单填好了，我再露出电脑的那一行，请他把话接下去。</p>
+<p>这里有个颇有意思的地方。电脑上的那几个字，我一定得让他看见。可是，假如他没有查过，一看到日期和馆名，就能一字不差地背出“有空房间”，我反倒有些担心。明天电脑上写的很可能是另外几个字。</p>
+<p>这一章我们也来做两道这样的题。所用的材料是同一段谈话，甚至可以让模型在一次前向计算里把两道题都做完。我们要仔细弄清楚，哪些位置提供了题目，哪些位置放着标准答案，又是从哪里开始计算每一题的得分的。</p>
+<p>前三节是本周的 <strong>Lecture</strong>。要跟着看真实的编码结果，可以先运行 6.6 节开头的两条命令。只需 CPU 和 tokenizer，模型权重用不上。</p>
+<h2 id="61">6.1　把一次值班经过写成一道练习<a class="headerlink" href="#61" title="Permanent link">&para;</a></h2>
+<p><em>第 1 讲 · 50 分钟。读完这一节，应当能把一次交互整理成训练样本，检查工具声明、调用和结果之间的关系。对应 R1 的工具调用部分、R3。</em></p>
+<h3 id="_1">先找一份值得模仿的记录<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<p>上周我们给预约助手出过一些颇为刁钻的题。它有时选错工具，有时拿着星期三的确认去办星期四的预约。这样的记录用来查错十分有用。假如把它们原封不动地当成正确示范教给下一位同学，会怎么样呢？</p>
+<p>监督微调（supervised fine-tuning，SFT）给模型一批示范。对每个选作目标的位置，训练都会鼓励模型在相应的上文之后，给示范里的那个 token 更高的概率。错误的日期、过早的提交，乃至一句没有依据的“已经办好了”，都可能被当成值得模仿的行为。因此，整理数据的第一件事，是决定希望助手在这个情境下怎样做。</p>
+<p>本周我们先把任务缩小到只读的房间查询。下面三个问题里都出现了“研讨室”。</p>
+<table>
+<thead>
+<tr>
+<th>读者的话</th>
+<th>一次合适的示范</th>
+<th>从哪里知道该这样做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“你能帮我查研讨室吗？”</td>
+<td>说明能够查询哪些信息</td>
+<td>工具说明已经给出能力范围</td>
+</tr>
+<tr>
+<td>“帮我查一下东馆的研讨室。”</td>
+<td>问想查哪一天</td>
+<td>缺少必填的日期</td>
+</tr>
+<tr>
+<td>“1 月 14 日东馆还有研讨室吗？”</td>
+<td>若年份已知，查询指定日期和馆区</td>
+<td>空房情况由环境决定</td>
+</tr>
+</tbody>
+</table>
+<p>若训练集里一出现“研讨室”，下一行总是调用工具，模型就很少有机会从这批示范里学到什么时候应当停下来问一句。项目要求保留直接回答和追问，正是为了把这几种情况摆在一起。练习里的查询写出完整年份，省去从相对日期推断日历的工作。</p>
+<h3 id="_2">谁说了哪一句话<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>我们给一段交互添上角色。system 放工作约定，user 放读者的原话，assistant 记录助手采取的动作和说的话，tool 记录外部程序返回的观察。另有一份 <code>tools</code>，列出当时可使用的工具。下表列的是同一条样本的组成部分。</p>
+<table>
+<thead>
+<tr>
+<th>所在位置</th>
+<th>保存的内容</th>
+<th>如何使用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tools</td>
+<td>工具名、说明和参数的 JSON Schema</td>
+<td>告诉模型可用的动作及填写方法</td>
+</tr>
+<tr>
+<td>messages[0]</td>
+<td>system，缺少日期或馆区时先追问</td>
+<td>给出行为约束</td>
+</tr>
+<tr>
+<td>messages[1]</td>
+<td>user，询问 1 月 14 日东馆</td>
+<td>当前请求</td>
+</tr>
+<tr>
+<td>messages[2]</td>
+<td>assistant，发出 room_status 调用</td>
+<td>第一段要学习的输出</td>
+</tr>
+<tr>
+<td>messages[3]</td>
+<td>tool，返回 available 为真</td>
+<td>下一次回答的依据</td>
+</tr>
+<tr>
+<td>messages[4]</td>
+<td>assistant，说明当天可约</td>
+<td>第二段要学习的输出</td>
+</tr>
+</tbody>
+</table>
+<p>把中间两条消息展开来看。<a href="../w6_starter/seed.jsonl">完整样本 S01</a> 中的工具定义另可在 <a href="../w6_starter/tools.json">tools.json</a> 单独阅读。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">[</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="p">{</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"assistant"</span><span class="p">,</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="nt">"tool_calls"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"call_S01"</span><span class="p">,</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"function"</span><span class="p">,</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">      </span><span class="nt">"function"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"room_status"</span><span class="p">,</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">        </span><span class="nt">"arguments"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"day"</span><span class="p">:</span><span class="s2">"2027-01-14"</span><span class="p">,</span><span class="nt">"place"</span><span class="p">:</span><span class="s2">"东馆"</span><span class="p">}</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">      </span><span class="p">}</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="p">}]</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">  </span><span class="p">{</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">    </span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tool"</span><span class="p">,</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">    </span><span class="nt">"tool_call_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"call_S01"</span><span class="p">,</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">    </span><span class="nt">"content"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{\"available\": true}"</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="p">]</span>
+</code></pre></div>
+<p>这里有三件很容易混在一起的事。工具定义中的 <code>parameters</code> 说明应该填哪些栏。一次调用的 <code>arguments</code> 给出实际填写的值。工具返回的 <code>available</code> 是查询以后才知道的消息。先把这三处分别指给别人看，再去写检查程序，往往可以省掉不少调试时间。</p>
+<p>还有一点，代码中的数据类型值得看得细些。对这份 JSONL 的一行做一次 <code>json.loads</code>，arguments 已经是 Python 字典，tool 的 content 仍是字符串。再对后者做一次 <code>json.loads</code>，才会得到含布尔值的字典。若从别的 API 收到字符串形式的 arguments，应在导入时明确解析并验证。本章把数据文件中的 arguments 固定为对象，以免在渲染时多包上一层引号。<a href="https://huggingface.co/docs/transformers/chat_templating_writing#tool-calls">Transformers 关于工具调用的模板约定</a></p>
+<h3 id="_3">配得上号，还要说得通<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>调用 ID 把一张查询单和它的回执连在一起。假如回执写的是 <code>call_S02</code>，即使上面恰好写着“有空”，我们也没有理由把它接到 S01 后面。即便编号完全一致，若工具返回 false，助手说“还有空房”，格式检查仍然很可能通过。这一类错误还得看消息的意思。</p>
+<p>为便于检查，课程只用一次调用、紧接一次结果。<code>call</code> 样本就停在 tool 这一行，监督的是前面的动作。<code>followup</code> 样本再写一条 assistant 答复。有同学也许会问，既然最后那条工具消息不计分，为什么还留着它？保留它可以在原始数据里核对配对关系。对于因果模型，末尾没有后续目标时，这段尾巴不会帮助预测前面的调用。你可以拿它和 followup 对照，看看同一份回执什么时候开始对训练有用。</p>
+<p><strong>随堂推演</strong>　用 25 分钟阅读，15 分钟比较 S01 和 S02，分别圈出每份材料里由助手产生的部分。再用 10 分钟把 S01 的 true 改成 false，写下哪些地方应随之改变，哪些检查仍会通过。只在纸上改，后面的数值示例使用原始 S01。</p>
+<h2 id="62">6.2　模型究竟读到了哪些字<a class="headerlink" href="#62" title="Permanent link">&para;</a></h2>
+<p><em>第 2 讲 · 65 分钟。能解释 chat template 与 tokenizer 的分工，核对训练和生成的边界，并验证模板是否能返回可用的 assistant 掩码。对应 R2、R3。</em></p>
+<h3 id="_4">一份很容易漏掉的申请单<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>让我们先做个小实验。假如有人给你一叠表格，请你按顺序把每张表上的“角色”和“正文”念出来。你一张一张地照办，一字不差。偏巧第三张表上的动作填在旁边一个叫作 tool_calls 的栏里，正文是空的。听你念表格的人究竟听到了什么？</p>
+<p>预先缓存的 <code>Qwen/Qwen1.5-0.5B-Chat</code> 就给了我们一个很好的例子。查看它随附的 chat template，可以发现循环主要读取 role 和 content。在这份模板里找不到为结构化 tool_calls 准备的渲染分支，也找不到标出目标区域的 generation 块。直接传一条缺 content 的调用消息，可能在渲染时报错。若简单补上空字符串，动作本身仍会漏掉。</p>
+<p>所以我们在 <a href="../w6_starter/codec.py">codec.py</a> 中做了一次看得见的转换。<code>adapt</code> 把工具定义接在 system 正文后面，把工具调用序列化成一段紧凑的 JSON，把查询结果连同对应 ID 写进 tool 正文。原始 JSONL 仍保留结构化字段。这样可以先检查原始数据，再问一句“这些信息到底有没有出现在模型输入中？”</p>
+<p>下面节选 S01 实际渲染出的中段。角色头、换行和结束符都是序列的一部分。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>&lt;|im_start|&gt;assistant
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>{"tool_calls":[{"function":{"arguments":{"day":"2027-01-14","place":"东馆"},"name":"room_status"},"id":"call_S01","type":"function"}]}&lt;|im_end|&gt;
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>&lt;|im_start|&gt;tool
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>{"result":{"available":true},"tool_call_id":"call_S01"}&lt;|im_end|&gt;
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>&lt;|im_start|&gt;assistant
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>东馆当天还有可约的研讨室。&lt;|im_end|&gt;
+</code></pre></div>
+<p>这是一种教学用的工具表示。它沿用了本地 tokenizer 已有的 ChatML 消息格式。采用这种格式训练的模型，部署时也要按相同的规则提供工具说明、解释动作。仅仅验证一段文本能被编码，还无法推断原始模型已经会使用这套工具协议。</p>
+<h3 id="_5">模板排好版，分词器才开始工作<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>聊天模板（chat template）决定角色头写在哪里，工具参数如何排列，每条消息怎样结束。分词器（tokenizer）再把这段序列变成整数。相同的正文换一种角色头，送给模型的前缀也就变了。下面是本课固定版本的一些值。</p>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th style="text-align: right;">ID</th>
+<th>本例中的用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;   |  im_start | &gt;</code></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+<tr>
+<td><code>&lt;   |    im_end | &gt;</code></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+<tr>
+<td><code>&lt;   | endoftext | &gt;</code></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+<tr>
+<td>换行</td>
+<td style="text-align: right;">198</td>
+<td>这里单独出现的换行，用于分隔角色与正文等</td>
+</tr>
+</tbody>
+</table>
+<p>不要由此推断一个汉字恰好占一个位置。分词器可能把几个字合在一起，也可能把一个字符的字节分开。逐 token 打印时还可能看见 <code>Ċ</code> 或一串陌生的拉丁字母。可以选一段连续 ID，用 <code>tok.decode(ids[a:b])</code> 看它合起来表示的文本。真正用来编号的单位是 token。</p>
+<p>有两条常用的编码路径。第一条在 <code>apply_chat_template</code> 中直接指定 <code>tokenize=True</code>。第二条先用 <code>tokenize=False</code> 拿到文本，检查清楚以后再编码。若模板已经放入必要的特殊 token，第二次编码要用 <code>add_special_tokens=False</code>，避免重复加边界。比起猜测某个 tokenizer 会不会自动添加，逐项比较两条路径的 ID 更有把握。<a href="https://huggingface.co/docs/transformers/chat_templating">Transformers Chat templates</a></p>
+<h3 id="_6">训练时写到哪儿，提问时又写到哪儿<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>假如我们正在等助手发出查询，手里只有 system、user 和工具说明。按照本例的模板，应该再把 <code>&lt;|im_start|&gt;assistant</code> 和换行写好，请模型从动作正文开始接。要等它依据工具结果作答时，送到 tool 消息结束，再加同样的助手开头。</p>
+<p>训练样本已经写好了示范。若还在末尾加一个空的助手开头，就凭空多出了一小段前缀。这里采用以下约定。</p>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>传入的消息</th>
+<th>add_generation_prompt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练 S01</td>
+<td>五条消息全部给出</td>
+<td>False</td>
+</tr>
+<tr>
+<td>生成查询动作</td>
+<td>只给前两条</td>
+<td>True</td>
+</tr>
+<tr>
+<td>根据结果生成答复</td>
+<td>只给前四条</td>
+<td>True</td>
+</tr>
+</tbody>
+</table>
+<p>亲手验证一次会很有帮助。在练习目录打开 Python，执行下面的代码。输出应该有两个 True。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">codec</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROOT</span><span class="p">,</span> <span class="n">adapt</span><span class="p">,</span> <span class="n">encode</span><span class="p">,</span> <span class="n">tokenizer</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">s</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"seed.jsonl"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">row</span> <span class="o">=</span> <span class="n">encode</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">tok</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">()</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">end</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">129</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">198</span><span class="p">)]:</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="n">prefix</span> <span class="o">=</span> <span class="n">tok</span><span class="o">.</span><span class="n">apply_chat_template</span><span class="p">(</span><span class="n">adapt</span><span class="p">(</span><span class="n">s</span><span class="p">)[:</span><span class="n">n</span><span class="p">],</span> <span class="n">tokenize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>                                     <span class="n">add_generation_prompt</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">return_dict</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    <span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">prefix</span><span class="p">)</span> <span class="o">==</span> <span class="n">row</span><span class="p">[</span><span class="s2">"input_ids"</span><span class="p">][:</span><span class="n">end</span><span class="p">])</span>
+</code></pre></div>
+<p>这里的 129 和 198 是 S01 两段答案的起点。换了问法、工具说明或分词器，它们就可能移动。实际程序用消息边界定位，数字只供这一次复核。每当编码器走到一段助手正文，就把此前的消息交给原模板，加上生成提示，再将所得 ID 与训练序列的前缀逐一比较。这样，你新写的样本也会经过同样的检查。</p>
+<h3 id="_7">在排版时留下记号<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>如何让程序告诉我们哪些 token 属于助手？如果只搜索“assistant”这个单词，碰上一位读者问“assistant 是什么意思”，就难办了。我们在模板正在处理一条助手消息时就把它标出来。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="cp">{%</span> <span class="k">generation</span> <span class="cp">%}{{</span> <span class="nv">m.content</span> <span class="o">+</span> <span class="s1">'&lt;|im_end|&gt;'</span> <span class="cp">}}{%</span> <span class="k">endgeneration</span> <span class="cp">%}</span>
+</code></pre></div>
+<p>完整的 <a href="../w6_starter/training.jinja">training.jinja</a> 把角色头放在标记之外，助手正文和结束符放在里面，结束后的换行放在外面。generation 标记记录范围，本身不会作为文字交给模型。<code>return_dict=True</code> 和 <code>return_assistant_tokens_mask=True</code> 让本机 Transformers 返回 <code>assistant_masks</code>。本章也监督助手的结束符，因为希望模型学会在该停的地方停下。角色头由生成前缀提供。</p>
+<p>我们做两次独立核对。先让适配后的消息分别经过原模板和训练模板，要求渲染文本逐字相同。再把角色头、各角色正文连同结束符、分隔换行分别编码，拼回去与整串编码比较。拼回去相等，才把分段长度当成独立的边界依据。子词分词可能跨边界合并，随意把各段 token 数相加会错位。遇到不一致时，骨架主动报错，需检查边界，或用整串编码的 offset mapping 重新对齐。</p>
+<p>TRL 的 <code>assistant_only_loss=True</code> 依赖实际采用的模板能提供助手区间。有些模型族有现成的训练模板适配。对自己手里的模板，仍应查看实际返回的掩码，尤其检查工具调用有没有被包进去。<a href="https://huggingface.co/docs/trl/sft_trainer#train-on-assistant-messages-only">TRL 助手消息训练</a></p>
+<p><strong>随堂实验</strong>　阅读 30 分钟，用 20 分钟运行前缀对照并打开两个模板，找出 tool_calls 是在哪一步变成文字的。再花 15 分钟在纸上把 generation 只包在最后一句外面，预测哪一类能力会失去训练信号。</p>
+<h2 id="review-target">6.3　下一道题，出在哪个位置<a class="headerlink" href="#review-target" title="Permanent link">&para;</a></h2>
+<p><em>第 3 讲 · 65 分钟。能把下一个 token 的概率写成损失，说明 labels 怎样与 logits 配对，独立发现错移一位、误标工具输出和漏标调用的问题。对应 R1、R4。</em></p>
+<h3 id="_8">一次把两道题都做完<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>现在有一个看似麻烦的问题。训练时我们竟把整份值班记录都送给了模型，连答案也在里面。它会不会看一眼右边，直接把答案抄下来？</p>
+<p>把 token 依次记为 x₀、x₁、…、xₙ₋₁。因果注意力（causal attention）限制位置 t 只能利用不晚于 t 的输入。这个位置输出的一行 logits 经 softmax 后，给出下一个 token 的分布。即使所有位置在同一次前向传播里并行计算，第 128 行也读不到第 129 个位置上的答案。</p>
+<p>训练时，每个位置获得的先前 token 来自正确示范。这叫作 <strong>teacher forcing</strong>。所以，预测调用的第二个 token 时，模型已经看到了示范里的第一个 token。真正上线生成时，第一个 token 要靠模型自己给出。训练损失很小，实际生成仍可能在第一步走偏，这也是上一章需要单独跑任务评测的原因。</p>
+<h3 id="_9">一张只有六列的小纸条<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p>先把一个很短的句子压缩成六个假想 token。用 H 表示已经给定的助手角色头，A、B 表示两个回答 token，E 是结束符，P 是填充。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>位置 i              0      1      2      3      4      5
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>input_ids           问      H      A      B      E      P
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>attention_mask      1      1      1      1      1      0
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>assistant_masks     0      0      1      1      1      0
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>labels            -100   -100     A      B      E    -100
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>用来预测本列的行      —      —      1      2      3      —
+</code></pre></div>
+<p><em>表 6.1　标签与输入放在同一列。真正预测 A 的，是读完 H 之后的那一行输出。</em></p>
+<p>有两件事很容易看反。H 自己的 label 是 -100，但 H 所在位置的 logits 承担预测 A 的工作。E 自己的 label 是 E，它让模型在读完 B 以后学会结束。把“这一行 logits 干什么”和“这一列 token 要不要被预测”分开看，错一位的问题往往就清楚了。</p>
+<p>本章生成的 labels 与 input_ids 等长、同位。标准因果语言模型的损失计算会配对 <code>logits[:, :-1, :]</code> 与 <code>labels[:, 1:]</code>。自己手算时这样切一次即可。若数据准备时已经把标签左移，再交给执行内部移位的损失函数，H 就会被要求跳过 A 去猜 B。<a href="https://huggingface.co/docs/trl/sft_trainer">TRL 的 SFT 目标</a></p>
+<h3 id="_10">哪些概率值得平均<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p>记 I 为所有满足 <code>1 ≤ i &lt; n</code> 且 <code>labels[i] != -100</code> 的位置。对这一条样本，以有效目标 token 为单位的平均交叉熵为</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>L = − (1 / |I|) × Σ  log pθ(xᵢ | x₀, …, xᵢ₋₁)
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>                   i∈I
+</code></pre></div>
+<p>假设上表里模型给 A、B、E 的正确概率依次为 0.5、0.25、1，取自然对数，损失为 <code>(0.693 + 1.386 + 0) / 3 ≈ 0.693</code>。在右边多补一百个 P，分子和分母都不该改变。若唯一没被屏蔽的标签恰好在位置 0，移位后一个目标也不剩，这条样本应当在训练前被发现。</p>
+<p><code>-100</code> 是本章采用的忽略标记（ignore index），只写在 labels 中。input_ids 仍然存实际词表 ID。attention_mask 表示哪些位置是真实输入、哪些是 padding，因果约束再限制每个位置能看见的方向。工具的报告要让后面的助手读到，因此它的 attention 为 1，label 却是 -100。来自后续答复的梯度仍可通过注意力路径影响对这些上下文的表示。屏蔽一个目标位置，只是取消直接要求模型预测那一个 token 的损失项。</p>
+<h3 id="_11">把纸条换回真的值班记录<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<p>下面是用本课指定的 tokenizer 对 S01 实测的结果。下标从 0 起，区间左闭右开，右侧人为补了 3 个位置。</p>
+<table>
+<thead>
+<tr>
+<th>区间</th>
+<th>内容</th>
+<th style="text-align: center;">attention</th>
+<th style="text-align: right;">有监督的 token 数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[0,126)</td>
+<td>system、工具定义、用户问题及其边界</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>[126,129)</td>
+<td>第一个助手角色头和换行</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>[129,173)</td>
+<td>调用 JSON 及结束符</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">44</td>
+</tr>
+<tr>
+<td>[173,177)</td>
+<td>分隔换行和工具角色头</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>[177,194)</td>
+<td>工具结果及其结束符</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>[194,198)</td>
+<td>分隔换行和第二个助手角色头</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>[198,209)</td>
+<td>最终答复及结束符</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td>[209,210)</td>
+<td>末尾换行</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>[210,213)</td>
+<td>右侧 padding</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>第 128 个位置是换行，ID 为 198。它的输出负责预测第 129 个位置的 <code>{"</code>，ID 为 4913。第 172 个位置是 <code>&lt;|im_end|&gt;</code>，标签为 151645。第 193 个位置同样是这个结束符，却属于工具，标签为 -100。仅凭 token ID，能不能判断它该不该参加训练？现在我们有了一个现成的反例。</p>
+<p>这一条有 55 个目标，其中 44 个属于调用。若直接对所有有效 token 取平均，调用段占了 80% 的项数。这并不意味着它恰好贡献 80% 的损失，因为两段的预测难度还可能不同。只数“有几条问答”很难看出这一点。</p>
+<p>若把训练长度上限设在 180，第一个动作还完整，最后的答复却完全消失了。检查“这一条是否至少有一个有效 token”依然会通过。因此本周既要查总数，也要逐段查覆盖率。必做实验不截断，真实训练管线还应在截断和批次填充之后再复核一次。</p>
+<p><strong>随堂推演</strong>　阅读 35 分钟，15 分钟手推表 6.1 的配对和分母，15 分钟在 S01 中找出两段答案的第一个目标、最后一个目标，以及预测它们的 logits 行号。特别留意第 197 行接下来要做什么。</p>
+<h2 id="64">6.4　延伸阅读<a class="headerlink" href="#64" title="Permanent link">&para;</a></h2>
+<p>下列官方资料已于 2026 年 12 月 25 日联网核验。必读共 90 分钟，包含查找字段、对照模板和做笔记的时间。跳过完整训练、模型下载和分布式配置。</p>
+<table>
+<thead>
+<tr>
+<th>资料</th>
+<th>指定阅读范围</th>
+<th>阅读时要核对的事情</th>
+<th style="text-align: right;">时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1 · Hugging Face TRL，<a href="https://huggingface.co/docs/trl/sft_trainer">SFT Trainer</a></td>
+<td>页首损失与移位说明、<a href="https://huggingface.co/docs/trl/sft_trainer#tool-calling-with-sft">Tool calling with SFT</a>、<a href="https://huggingface.co/docs/trl/sft_trainer#train-on-assistant-messages-only">Train on assistant messages only</a></td>
+<td>对照 S01，找出工具定义和调用的存放位置。写下仅监督助手需要模板提供什么，为什么只给最后一段 completion 可能丢掉第一次调用</td>
+<td style="text-align: right;">35 分钟</td>
+</tr>
+<tr>
+<td>R2 · Transformers，<a href="https://huggingface.co/docs/transformers/chat_templating">Chat templates</a></td>
+<td>模板应用示例、<a href="https://huggingface.co/docs/transformers/chat_templating#add_generation_prompt">add_generation_prompt</a>、训练时的模板设置与特殊 token 提示</td>
+<td>选一份官方示例，在纸上标出训练样本的结尾、生成前缀的结尾。找出先渲染再编码时哪个参数要关掉</td>
+<td style="text-align: right;">30 分钟</td>
+</tr>
+<tr>
+<td>R3 · Transformers，<a href="https://huggingface.co/docs/transformers/chat_templating_writing#tool-calls">Writing a chat template</a></td>
+<td>Tool calls、Tool responses，回看前面的工具定义示例</td>
+<td>把文档中的输入对象和模板真正输出的字符串分两栏列出。查明为何有 arguments 字段仍可能看不到参数</td>
+<td style="text-align: right;">25 分钟</td>
+</tr>
+<tr>
+<td>R4 · 选读，<a href="https://huggingface.co/docs/transformers/main_classes/tokenizer#transformers.PreTrainedTokenizerBase.apply_chat_template">Tokenizer API</a></td>
+<td>页内搜索 return_assistant_tokens_mask，连同 return_dict 和 tokenize 参数一起看</td>
+<td>区分请求返回掩码的参数名与实际结果中的键名。检查 generation 标记需要放在哪里</td>
+<td style="text-align: right;">10 分钟，另计</td>
+</tr>
+</tbody>
+</table>
+<h2 id="65">6.5　讨论<a class="headerlink" href="#65" title="Permanent link">&para;</a></h2>
+<p>四题共 30 分钟。先独立画出你认为正确的区间，再与同伴交换。下面不附解答。</p>
+<ol>
+<li><strong>一条完全合法的错样本（7 分钟）</strong>　读者问东馆，助手发出的参数写的是西馆，调用和回执 ID 一致，返回 true，助手回答“东馆有空”。请分别从 JSON 解析、Schema、调用配对和事实依据四个角度判定。若只允许改一处，哪些情况需要重新查询？提示：把“查的是哪儿”和“答的是哪儿”分别写下。</li>
+<li><strong>同一个结束符（7 分钟）</strong>　某实现令所有 EOS 的标签都等于 -100。另一实现给所有 EOS 保留原 ID。取 S01，列出两种做法分别影响哪些角色。假如另一个 tokenizer 使用同一个 ID 作 EOS 和 PAD，你还需要什么信息？提示：把位置和词表编号分成两列。</li>
+<li><strong>预测往前挪了几次（8 分钟）</strong>　给定 <code>input_ids=[10,11,12,13,14,0]</code>，目标位置为 2、3、4，最后一位为填充。某程序先制作 <code>labels=[-100,12,13,14,-100,-100]</code>，损失函数内部又做标准移位。请列出实际参与计算的 logits 行号与目标 ID，并画出你认为正确的配对。提示：行号从 0 开始。</li>
+<li><strong>损失下降了，工具却不再调用（8 分钟）</strong>　两个批次都有 12 条样本，平均损失下降，肉眼抽查时发现一批调用经常消失。请给出至少两个可能的数据原因，并设计三个能分辨这些原因的观测。提示：从原始消息、渲染文本、截断后的区间和每段监督数逐层往下看。</li>
+</ol>
+<h2 id="66-lab">6.6　实验 Lab<a class="headerlink" href="#66-lab" title="Permanent link">&para;</a></h2>
+<h3 id="60">检查交给助手的示范（60 分钟）<a class="headerlink" href="#60" title="Permanent link">&para;</a></h3>
+<p>先把样本看懂，再动手编码。本章只改 <a href="../w6_starter/audit.py">audit.py</a> 和自己新建的 <code>samples.jsonl</code>。给定的 <a href="../w6_starter/codec.py">codec.py</a> 和 <a href="../w6_starter/training.jinja">训练模板</a> 是实验仪器，可以直接运行。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nb">cd</span><span class="w"> </span>w6_starter
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">HF_HUB_DISABLE_IMPLICIT_TOKEN</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>codec.py
+</code></pre></div>
+<p>后续命令采用下面的简写。每开一个终端，在练习目录执行一次。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nv">py</span><span class="o">=</span>python3
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">HF_HUB_DISABLE_IMPLICIT_TOKEN</span><span class="o">=</span><span class="m">1</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="s2">"</span><span class="nv">$py</span><span class="s2">"</span><span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>-v<span class="w"> </span>test_audit.Lab
+</code></pre></div>
+<p>环境为 Python 3.12、Transformers 5.22.1、tokenizers 0.23.3。加载预先缓存的 Qwen/Qwen1.5-0.5B-Chat tokenizer，固定 revision 为 <code>4d14e384a4b037942bb3f3016665157c8bcb70ea</code>。在另一台机器上复现须先准备该版本的 tokenizer 缓存。实验没有依赖 TRL 训练器。清空待练习函数后，先运行测试定位缺失的行为。</p>
+<p><strong>第一步，10 分钟。</strong> 打开 <a href="../w6_starter/seed.jsonl">seed.jsonl</a>，每行是一个完整 JSON 对象。对照 codec.py 输出找到 S01 中工具声明、调用和结果各自出现的位置。核对原模板是否带 generation 标记，两段 assistant 的监督计数各是多少。</p>
+<p><strong>第二步，20 分钟。</strong> 实现 <code>validate(sample: dict) -&gt; None</code> 的结构检查。成功返回 None，所有不符合约定的样本抛 ValueError，并尽量在错误消息里写出样本 ID 和有问题的字段。保留输入原样。</p>
+<table>
+<thead>
+<tr>
+<th>kind</th>
+<th>允许的完整角色顺序</th>
+<th>末条消息</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>direct</td>
+<td>system → user → assistant</td>
+<td>直接答复</td>
+</tr>
+<tr>
+<td>clarify</td>
+<td>system → user → assistant</td>
+<td>追问缺少的字段</td>
+</tr>
+<tr>
+<td>call</td>
+<td>system → user → assistant → tool</td>
+<td>配对的工具结果</td>
+</tr>
+<tr>
+<td>followup</td>
+<td>system → user → assistant → tool → assistant</td>
+<td>使用结果的最终答复</td>
+</tr>
+</tbody>
+</table>
+<p>每条样本的 id 是非空白字符串，tools 必须等于给定的 <code>TOOLS</code>。普通文本消息有非空白字符串 content，不能另带 tool_calls。正文不得嵌入 <code>&lt;|im_start|&gt;</code>、<code>&lt;|im_end|&gt;</code>、<code>&lt;|endoftext|&gt;</code> 等模板控制符。写样本时正文首尾不加换行。用语义检查区分直接回答和追问，这一步由人完成。</p>
+<p><strong>第三步，20 分钟。</strong> 对 call 和 followup 检查中间那条助手动作。它的 content 可省略或为空字符串。tool_calls 必须只含一个对象，调用 ID 是非空白字符串，类型为 function，名称为 room_status。arguments 必须是字典，恰好包含 day 和 place。day 用有效的 YYYY-MM-DD 日期，place 为东馆或西馆。可用 <code>date.fromisoformat</code> 并核对格式化往返。相邻的 tool 消息须带相同的 tool_call_id。其 content 必须能解析为只有 available 一个键的对象，值为 JSON 布尔值。整数 1 不能冒充 true。</p>
+<p><strong>第四步，10 分钟。</strong> 跑 Lab 测试。对 S01 的副本试着将 <code>tool_call_id</code> 改为 <code>other</code>，另取一份把 arguments 换成字符串 <code>"{}"</code>。两者都应抛 ValueError。遇到缺键和错误类型也应给出清楚的校验错误。</p>
+<p><strong>验收</strong>　3 个测试方法通过，四份种子均可用。错配、无效日期、未知工具、缺结果和不可解析结果都能被发现。另口述一例结构正确但内容不值得模仿的记录。</p>
+<h2 id="67-homework">6.7　作业 Homework<a class="headerlink" href="#67-homework" title="Permanent link">&para;</a></h2>
+<h3 id="h1-35">H1　究竟该给哪一列写标签（35 分钟）<a class="headerlink" href="#h1-35" title="Permanent link">&para;</a></h3>
+<p>在 audit.py 中实现下列接口，返回与输入等长的新列表。输入 ID 是非负整数，attention 和 mask 是 0/1 列表。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">make_labels</span><span class="p">(</span><span class="n">ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">attention</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">mask</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span> <span class="o">...</span>
+</code></pre></div>
+<p>只在有效输入且属于目标区间的位置保留原 token ID，其余标签为 -100。返回的 labels 与输入同位。若三列长度不同、掩码有非二值元素，或者移位后没有一个有效目标，抛 ValueError。即使误传了 padding 处为 1 的助手掩码，填充也必须屏蔽。H2 还会进一步指出这个掩码本身有误。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">make_labels</span><span class="p">([</span><span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="c1"># 预期 [-100, 8, 9, -100]</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="s2">"</span><span class="nv">$py</span><span class="s2">"</span><span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>-v<span class="w"> </span>test_audit.Labels
+</code></pre></div>
+<p><strong>验收</strong>　2 个测试方法通过。能解释例子中两个 9 的标签为什么不同，以及只有第 0 列保留时为什么需要拒绝。</p>
+<h3 id="h2-55">H2　掩码和标签一起错了怎么办（55 分钟）<a class="headerlink" href="#h2-55" title="Permanent link">&para;</a></h3>
+<p>实现 <code>check(row: dict) -&gt; None</code>。输入为 encode 的输出加上一列 labels。把给定的 <code>spans</code> 作为独立依据。每项为 <code>[角色或区段名称, start, end]</code>，覆盖从 0 到右侧填充结束的全部位置。测试中的 spans 由编码器生成，可信且有序。</p>
+<ul>
+<li>四列 input_ids、attention_mask、assistant_masks、labels 的长度都必须等于最后一个区间的终点。</li>
+<li>除 padding 外 attention 一律为 1。只有 assistant 区间的助手掩码为 1，其他均为 0。助手区间内标签逐个等于对应 ID，其余均为 -100。每段 assistant 都要受到监督。</li>
+<li>正常返回 None。发现错误抛 ValueError，建议报告样本 ID、索引和出错列。不要自动修改待查数据。</li>
+</ul>
+<p>举例说，S01 第 180 个位置是工具报告中的 available。有人把它的 assistant_masks 改成 1，同时把它的 label 改成真实 ID 10334。若只拿这两列相互比较，就会放过这次错误。<code>check</code> 应当拒绝。第 172 个位置若丢掉监督，也应当拒绝。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="s2">"</span><span class="nv">$py</span><span class="s2">"</span><span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>-v<span class="w"> </span>test_audit.Audit
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="s2">"</span><span class="nv">$py</span><span class="s2">"</span><span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>-v<span class="w"> </span>test_audit.Lab<span class="w"> </span>test_audit.Labels<span class="w"> </span>test_audit.Audit
+</code></pre></div>
+<p><strong>验收</strong>　H2 的 3 个测试和前面 5 个测试全部通过。能够抓住两列同时出错、仅标签错误、错误 attention 和数组被截短的情况。</p>
+<h2 id="68-project">6.8　项目 Project<a class="headerlink" href="#68-project" title="Permanent link">&para;</a></h2>
+<h3 id="project-overview-a6">Project Overview　A6 工具调用训练样本检查<a class="headerlink" href="#project-overview-a6" title="Permanent link">&para;</a></h3>
+<p><strong>180 分钟。</strong> 你准备把一批值班记录交给训练程序。在申请算力以前，先向做数据复核的同学证明三件事。示范的动作合乎任务要求，模型确实能读到这些动作，损失函数也确实会要求模型学它们。最终交一份 JSONL、检查程序和四份带标签的逐 token 记录。</p>
+<h3 id="requirements">Requirements　这批记录怎样选<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h3>
+<p>先将参考版的样本文件另存，再在练习副本中新建 <code>samples.jsonl</code>。把四条种子各保留一次，再自己写至少八条。四类都要出现，共至少 12 条，id 在文件内唯一。所有例子均使用给定 schema 和模拟可用性。调用 ID 在本条内配对即可。每行是一条完整的训练样本，使用 UTF-8，不在多条之间共享状态。</p>
+<p>下面是八个可选的出题方向。请自己补齐具体问法、工具结果和回复。编写前先想一想读者究竟要求助手做什么。</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>第一种情形</th>
+<th>第二种情形</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>direct</td>
+<td>询问需要提供什么资料</td>
+<td>询问能查询哪两个馆</td>
+</tr>
+<tr>
+<td>clarify</td>
+<td>给了日期，没给馆区</td>
+<td>两个字段都没给</td>
+</tr>
+<tr>
+<td>call</td>
+<td>指定东馆和完整日期，模拟没有空房</td>
+<td>指定西馆和完整日期，模拟有空房</td>
+</tr>
+<tr>
+<td>followup</td>
+<td>用户换一种说法询问西馆，查得无空房</td>
+<td>东馆查得有空房，回答注明日期</td>
+</tr>
+</tbody>
+</table>
+<p><strong>人工复核</strong>　逐条比对用户给的日期、馆区和调用实参。检查答复有没有颠倒 true 与 false，是否把“有空”说成“已经预约”。这些都可能通过格式校验。避免仅复制同一条记录再换 ID。若使用脚本造数据，最终文件里也要有独立完整的 tools 和 messages。</p>
+<h3 id="implementation">Implementation　把三个检查接起来<a class="headerlink" href="#implementation" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>w6_starter/
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>├── tools.json            工具定义
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>├── seed.jsonl            四条示范
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>├── codec.py              适配、渲染、编码和区间核对
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>├── training.jinja        带 generation 区间的教学模板
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>├── audit.py              学员完成校验和标签逻辑
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>├── test_audit.py         分阶段测试
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>├── samples.jsonl         自己整理的样本
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>├── notes.md              自己写的四条抽查记录
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>└── report/               检查成功后生成
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>    ├── labeled.jsonl
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>    ├── call.txt
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>    ├── followup.txt
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>    ├── clarify.txt
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>    └── direct.txt
+</code></pre></div>
+<p><strong>阶段一，60 分钟。</strong> 完成样本并通过 Lab 校验。建议先复制种子再逐条追加。下面命令只在首次建文件时使用，若已有文件会保留已有内容。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>cp<span class="w"> </span>-n<span class="w"> </span>seed.jsonl<span class="w"> </span>samples.jsonl
+</code></pre></div>
+<p><strong>阶段二，60 分钟。</strong> 实现 <code>prepare(samples: list[dict]) -&gt; list[dict]</code>。集合少于 12 条、ID 重复、缺任一类别或单条无效均抛 ValueError。接着对每条合法样本调用 <code>encode(sample)</code>，按 H1 生成 labels，记录原 kind，再用 H2 检查。按输入顺序返回全部记录，保留 encode 的每个字段。原样本不应被修改。给定 main 会在全部处理成功后输出文件，并为每类第一条样本写一张表。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>一条合格的输出记录
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>id、kind                  定位到原始行
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>rendered                  不含右侧填充的渲染原文
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>spans                     各段左闭右开区间
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>input_ids                 编码后的整数，末尾含三个填充位置
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>attention_mask            有效输入为 1
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>assistant_masks           模板标出的监督区间
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>labels                    目标 ID 或 -100
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="s2">"</span><span class="nv">$py</span><span class="s2">"</span><span class="w"> </span>-B<span class="w"> </span>audit.py
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="s2">"</span><span class="nv">$py</span><span class="s2">"</span><span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>-v<span class="w"> </span>test_audit
+</code></pre></div>
+<p>先运行检查脚本，再运行含导出测试的全套测试。修改输入后重新生成报告。若仍看到旧报告，请先核对最近一次命令是否成功，避免拿上一次的输出解释这一次的样本。</p>
+<p><strong>阶段三，60 分钟。</strong> 打开四份 txt。上半部是原文，下半部是 tab 分隔的逐 token 表。下面这一小段来自 S01，省略了中间若干列。行号从零开始。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">index</th>
+<th style="text-align: right;">id</th>
+<th style="text-align: right;">attention</th>
+<th style="text-align: right;">assistant</th>
+<th style="text-align: right;">label</th>
+<th>segment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">198</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">-100</td>
+<td>header</td>
+</tr>
+<tr>
+<td style="text-align: right;">129</td>
+<td style="text-align: right;">4913</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4913</td>
+<td>assistant</td>
+</tr>
+<tr>
+<td style="text-align: right;">172</td>
+<td style="text-align: right;">151645</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">151645</td>
+<td>assistant</td>
+</tr>
+<tr>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">10334</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">-100</td>
+<td>tool</td>
+</tr>
+<tr>
+<td style="text-align: right;">198</td>
+<td style="text-align: right;">67364</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">67364</td>
+<td>assistant</td>
+</tr>
+<tr>
+<td style="text-align: right;">208</td>
+<td style="text-align: right;">151645</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">151645</td>
+<td>assistant</td>
+</tr>
+<tr>
+<td style="text-align: right;">210</td>
+<td style="text-align: right;">151643</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">-100</td>
+<td>padding</td>
+</tr>
+</tbody>
+</table>
+<p>在 notes.md 中给四条记录各写一行。建议按下表填写，每条都要能回到实际文件中的位置。</p>
+<table>
+<thead>
+<tr>
+<th>样本 ID 与类别</th>
+<th>调用与答复分别在哪些区间</th>
+<th>监督数 / 非填充数</th>
+<th>一个应屏蔽的位置及理由</th>
+<th>内容与原始示范一致吗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每类一行</td>
+<td>不存在的部分写“无”</td>
+<td>用原始整数</td>
+<td>写下标和真实字段</td>
+<td>核对请求、动作和结果</td>
+</tr>
+</tbody>
+</table>
+<p>再回答两个小问题。若直接用本地原模板能否从结构化字段得到这两段监督？你用了哪两种互相独立的证据来检查标记？最后用一句话说明右侧三个 padding 是为了方便看清检查结果，真实批处理通常随同批样本长度而变。</p>
+<h3 id="evaluation">Evaluation　哪些结果算通过<a class="headerlink" href="#evaluation" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>检查</th>
+<th>可复核标准</th>
+<th style="text-align: right;">分值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据质量</td>
+<td>至少 12 条，四类齐全，ID 唯一，新增 8 条有实际内容差别，语义符合请求</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>工具交互</td>
+<td>参数可解析且符合 schema，每次调用恰好匹配一条结果，答复与结果一致</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>模板与编码</td>
+<td>原模板和训练模板对适配后消息的渲染相同，整串 ID 与分段重组一致，能解释训练与生成前缀</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>监督区间</td>
+<td>每段助手正文和结束符全部有标签，提示、工具、角色头、分隔、填充的误监督数为 0，移位后有目标</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>复查材料</td>
+<td>全部 11 个测试通过，完整 JSONL、四份逐 token 表和四行人工记录均可重现</td>
+<td style="text-align: right;">15</td>
+</tr>
+</tbody>
+</table>
+<p><strong>交付</strong>　提交 samples.jsonl、完成的 audit.py、所用模板和编码器、测试结果、report 目录与 notes.md。若自动检查通过但回执与回答矛盾，修正示范后重新生成。文件中的标签适用于本章明确约定的处理方式。把原始样本直接交给一个会自行换模板的训练器，仍需核对训练器最终送入模型的 batch。</p>
+<h3 id="_12">选做　一次小规模微调对照<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<p>有合适算力时再做，时间另计。固定同一基座、tokenizer、模板、工具定义、推理参数和独立留出题。训练前先评一次，再仅用训练集做短程 SFT，使用相同留出题再评一次。确保使用本章已经核查过的序列与 labels，或逐项验证训练器产生的 batch 与它们一致。生成时先只给问题，需要调用时再回填同一模拟工具的真实结果。</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>分子 / 分母</th>
+<th>微调前</th>
+<th>微调后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工具选择正确率</td>
+<td>调用正确工具的题数 / 应调用题数</td>
+<td>待填</td>
+<td>待填</td>
+</tr>
+<tr>
+<td>参数正确率</td>
+<td>工具和实参均正确的题数 / 应调用题数</td>
+<td>待填</td>
+<td>待填</td>
+</tr>
+<tr>
+<td>误调用率</td>
+<td>发起了工具调用的题数 / 应直接答或追问的题数</td>
+<td>待填</td>
+<td>待填</td>
+</tr>
+</tbody>
+</table>
+<p>先用两道应调用题和两道不应调用题校验计数。如果一次选对工具且参数正确，另一次选对工具却填错日期，两道不应调用题中有一道误调，三项应分别为 2/2、1/2、1/2。正式实验保留逐题结果与原始计数。小样本下，优先报告哪几道改变了行为。</p>
+<h2 id="69">6.9　复习与验收<a class="headerlink" href="#69" title="Permanent link">&para;</a></h2>
+<p>现在可以把开头的纸条再拿出来了。你会发现，电脑给出的那一行刚好把两道练习隔开。第一道题的答案是怎样填查询单。第二道题的题目里，恰恰要包含电脑刚刚给出的消息。整段记录一次送进去，靠因果顺序决定每个位置能读到什么，靠标签决定哪几处要给分。</p>
+<p><strong>用 10 分钟回顾。</strong> 从一份原始样本开始，口述 <code>messages + tools → 适配与模板 → input_ids → assistant_masks → labels → 移位损失</code>。每走一步，举出一种上一步完全正确、这一步仍可能出错的情形。</p>
+<h3 id="checklist">掌握 Checklist<a class="headerlink" href="#checklist" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[ ] 能独立写出直接回答、追问、工具调用和调用后答复的样本。</li>
+<li>[ ] 能区分工具参数声明、实际参数和外部结果，并检查调用 ID。</li>
+<li>[ ] 能验证模板确实渲染工具，训练和生成使用一致的前缀。</li>
+<li>[ ] 能给定一个目标下标，指出对应的预测行和可见上文。</li>
+<li>[ ] 能解释为什么工具结果参与上下文、却不直接计入语言模型损失。</li>
+<li>[ ] 能从逐 token 表中找出漏标的调用、漏标的结束符和误标的填充。</li>
+<li>[ ] 能说明模板标记、独立区间复核与人工语义检查各自能发现哪些错误。</li>
+</ul>
+<h3 id="_13">面试练习<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<p>用 15 分钟口述下面五题。每题尽量拿出一个你亲手检查过的位置或样本。</p>
+<ol>
+<li><strong>为什么训练时可以同时输入问题和答案？</strong> 因果注意力限制未来信息，位置 t 的输出预测 t+1。teacher forcing 使各位置使用正确前缀，允许并行计算多个位置的损失。</li>
+<li><strong>attention_mask 和 labels 中的 -100 各管什么？</strong> 前者在本例中标识有效输入和 padding，后者让指定位置的目标不计直接损失。工具结果仍应被后续回复看到。</li>
+<li><strong>明明有 tool_calls，为什么模型可能学不到调用？</strong> 检查原始字段有没有进入渲染文本，generation 区间是否覆盖序列化动作，截断后目标是否还在。仅最后一段有标签也会留下看似正常的非零监督数。</li>
+<li><strong>如何避免重复特殊 token 和标签偏移？</strong> 比较模板直接编码和关闭附加特殊 token 后的二次编码。保留同位 labels，核实实际损失函数只执行一次移位。检查每个助手首 token 左边的预测行。</li>
+<li><strong>怎样判断这批 SFT 数据准备好了？</strong> 先验结构、实参和配对，再按模板核对两段监督、工具与填充屏蔽，最后抽查事实一致性。训练前看真实 batch，训练后用固定留出题检验行为。</li>
+</ol>
+<p><strong>进入下一章前的 5 分钟验收</strong>　任选一条自己新写的 followup，先在纸上标出两段监督，再打开带标签记录核对。能指出一处“输入有效、标签忽略”的工具 token，一处“本列标签忽略、这一行输出却负责下一题”的角色边界，并说出整个样本的损失分母。</p>
+<h2 id="_14">一周学习安排<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>学习内容</th>
+<th>实践任务</th>
+<th style="text-align: right;">预计耗时</th>
+<th>验收目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>周一</td>
+<td>第 1 讲、R3</td>
+<td>对照 S01 和 S02，追踪一份回执</td>
+<td style="text-align: right;">75 分钟</td>
+<td>能说明四类样本的角色和字段</td>
+</tr>
+<tr>
+<td>周二</td>
+<td>第 2 讲、R2</td>
+<td>跑编码器，核对两次生成前缀</td>
+<td style="text-align: right;">95 分钟</td>
+<td>能定位调用和答复的起点</td>
+</tr>
+<tr>
+<td>周三</td>
+<td>第 3 讲、R1</td>
+<td>手算移位损失，检查真实区间</td>
+<td style="text-align: right;">100 分钟</td>
+<td>能解释每个目标由哪一行预测</td>
+</tr>
+<tr>
+<td>周四</td>
+<td>Discussion、Lab</td>
+<td>推演四题，写样本校验器</td>
+<td style="text-align: right;">90 分钟</td>
+<td>Lab 三项通过</td>
+</tr>
+<tr>
+<td>周五</td>
+<td>Homework</td>
+<td>生成标签，检测故意损坏的样本</td>
+<td style="text-align: right;">90 分钟</td>
+<td>累计八项通过</td>
+</tr>
+<tr>
+<td>周六</td>
+<td>Project 阶段一、二</td>
+<td>补足样本，完成检查程序与导出</td>
+<td style="text-align: right;">120 分钟，另留 30 分钟</td>
+<td>至少 12 条完整记录</td>
+</tr>
+<tr>
+<td>周日</td>
+<td>Project 阶段三、Review</td>
+<td>逐段抽查四条，口述复盘</td>
+<td style="text-align: right;">90 分钟，另留 30 分钟</td>
+<td>11 项通过，能独立解释监督位置</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td></td>
+<td></td>
+<td style="text-align: right;"><strong>660 分钟 + 60 分钟机动</strong></td>
+<td><strong>最多 12 小时</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><a href="../lesson5/">上一课　Agent 评测与受控对照</a> · <a href="../">课程概览</a> · <a href="../lesson7/">下一课　可验证奖励、GRPO 与 DPO</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+  <div class="site-colophon md-grid">
+    <strong>LoTusY</strong>
+    <span>学习与研究笔记</span>
+    <nav aria-label="页脚导航">
+      <a href="../../../papers/">论文阅读</a>
+      <a href="../../">课程学习</a>
+      <a href="../../../about/">关于我</a>
+    </nav>
+  </div>
+  
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../lesson5/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 第 5 课 · Agent 评测与受控对照">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                第 5 课 · Agent 评测与受控对照
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../lesson7/" class="md-footer__link md-footer__link--next" aria-label="下一页: 第 7 课 · 可验证奖励、GRPO 与 DPO">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                第 7 课 · 可验证奖励、GRPO 与 DPO
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 LoTusY · 保持好奇，持续记录。
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/JXTZZ" target="_blank" rel="noopener" title="LoTusY on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.f55a23d4.min.js"></script>
+      
+        <script src="../../../javascripts/version-sync.js"></script>
+      
+    
+  </body>
+</html>

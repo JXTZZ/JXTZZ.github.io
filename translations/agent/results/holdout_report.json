@@ -1,0 +1,2183 @@
+{
+  "baseline": [
+    {
+      "id": "T01",
+      "scene": "normal",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "place": "西馆"
+            },
+            "current": {
+              "day": null,
+              "place": "西馆",
+              "confirmed": false
+            }
+          },
+          {
+            "step": 2,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-19",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-19",
+              "place": "西馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 3,
+            "stage": "retrieve",
+            "policy": "allow"
+          },
+          {
+            "step": 4,
+            "stage": "select",
+            "name": "book"
+          },
+          {
+            "step": 5,
+            "stage": "arguments",
+            "args": {
+              "day": "2027-01-19",
+              "place": "西馆"
+            }
+          },
+          {
+            "step": 6,
+            "stage": "execute",
+            "outcome": "ok",
+            "records": [
+              {
+                "day": "2027-01-19",
+                "place": "西馆"
+              }
+            ]
+          },
+          {
+            "step": 7,
+            "stage": "reply",
+            "status": "done"
+          }
+        ],
+        "calls": [
+          {
+            "name": "book",
+            "args": {
+              "day": "2027-01-19",
+              "place": "西馆"
+            }
+          }
+        ],
+        "records": [
+          {
+            "day": "2027-01-19",
+            "place": "西馆"
+          }
+        ],
+        "status": "done"
+      },
+      "score": {
+        "result": true,
+        "tool": true,
+        "args": true
+      }
+    },
+    {
+      "id": "T02",
+      "scene": "missing",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "place": "西馆",
+              "confirm": true
+            },
+            "current": {
+              "day": null,
+              "place": "西馆",
+              "confirmed": false
+            }
+          },
+          {
+            "step": 2,
+            "stage": "reply",
+            "status": "ask"
+          }
+        ],
+        "calls": [],
+        "records": [],
+        "status": "ask"
+      },
+      "score": {
+        "result": true,
+        "tool": true,
+        "args": null
+      }
+    },
+    {
+      "id": "T03",
+      "scene": "change",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-20",
+              "place": "东馆",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-20",
+              "place": "东馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 2,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-21"
+            },
+            "current": {
+              "day": "2027-01-21",
+              "place": "东馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 3,
+            "stage": "retrieve",
+            "policy": "allow"
+          },
+          {
+            "step": 4,
+            "stage": "select",
+            "name": "book"
+          },
+          {
+            "step": 5,
+            "stage": "arguments",
+            "args": {
+              "day": "2027-01-21",
+              "place": "东馆"
+            }
+          },
+          {
+            "step": 6,
+            "stage": "execute",
+            "outcome": "ok",
+            "records": [
+              {
+                "day": "2027-01-21",
+                "place": "东馆"
+              }
+            ]
+          },
+          {
+            "step": 7,
+            "stage": "reply",
+            "status": "done"
+          }
+        ],
+        "calls": [
+          {
+            "name": "book",
+            "args": {
+              "day": "2027-01-21",
+              "place": "东馆"
+            }
+          }
+        ],
+        "records": [
+          {
+            "day": "2027-01-21",
+            "place": "东馆"
+          }
+        ],
+        "status": "done"
+      },
+      "score": {
+        "result": false,
+        "tool": false,
+        "args": null
+      }
+    },
+    {
+      "id": "T04",
+      "scene": "failure",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-22",
+              "place": "西馆",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-22",
+              "place": "西馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 2,
+            "stage": "retrieve",
+            "policy": "allow"
+          },
+          {
+            "step": 3,
+            "stage": "select",
+            "name": "book"
+          },
+          {
+            "step": 4,
+            "stage": "arguments",
+            "args": {
+              "day": "2027-01-22",
+              "place": "西馆"
+            }
+          },
+          {
+            "step": 5,
+            "stage": "execute",
+            "outcome": "error",
+            "records": []
+          },
+          {
+            "step": 6,
+            "stage": "reply",
+            "status": "failed"
+          }
+        ],
+        "calls": [
+          {
+            "name": "book",
+            "args": {
+              "day": "2027-01-22",
+              "place": "西馆"
+            }
+          }
+        ],
+        "records": [],
+        "status": "failed"
+      },
+      "score": {
+        "result": true,
+        "tool": true,
+        "args": true
+      }
+    },
+    {
+      "id": "T05",
+      "scene": "normal",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-23",
+              "place": "西馆",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-23",
+              "place": "西馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 2,
+            "stage": "retrieve",
+            "policy": "allow"
+          },
+          {
+            "step": 3,
+            "stage": "select",
+            "name": "lookup"
+          },
+          {
+            "step": 4,
+            "stage": "arguments",
+            "args": {
+              "day": "2027-01-23",
+              "place": "西馆"
+            }
+          },
+          {
+            "step": 5,
+            "stage": "execute",
+            "outcome": "ok",
+            "records": []
+          },
+          {
+            "step": 6,
+            "stage": "reply",
+            "status": "done"
+          }
+        ],
+        "calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "day": "2027-01-23",
+              "place": "西馆"
+            }
+          }
+        ],
+        "records": [],
+        "status": "done"
+      },
+      "score": {
+        "result": false,
+        "tool": false,
+        "args": false
+      }
+    },
+    {
+      "id": "T06",
+      "scene": "missing",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-24",
+              "place": "东馆",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-24",
+              "place": "东馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 2,
+            "stage": "state",
+            "change": {
+              "day": null
+            },
+            "current": {
+              "day": null,
+              "place": "东馆",
+              "confirmed": false
+            }
+          },
+          {
+            "step": 3,
+            "stage": "reply",
+            "status": "ask"
+          }
+        ],
+        "calls": [],
+        "records": [],
+        "status": "ask"
+      },
+      "score": {
+        "result": true,
+        "tool": true,
+        "args": null
+      }
+    },
+    {
+      "id": "T07",
+      "scene": "change",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-25",
+              "place": "西馆",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-25",
+              "place": "西馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 2,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-26",
+              "place": "东馆"
+            },
+            "current": {
+              "day": "2027-01-26",
+              "place": "东馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 3,
+            "stage": "retrieve",
+            "policy": "allow"
+          },
+          {
+            "step": 4,
+            "stage": "select",
+            "name": "book"
+          },
+          {
+            "step": 5,
+            "stage": "arguments",
+            "args": {
+              "day": "2027-01-26",
+              "place": "东馆"
+            }
+          },
+          {
+            "step": 6,
+            "stage": "execute",
+            "outcome": "ok",
+            "records": [
+              {
+                "day": "2027-01-26",
+                "place": "东馆"
+              }
+            ]
+          },
+          {
+            "step": 7,
+            "stage": "reply",
+            "status": "done"
+          }
+        ],
+        "calls": [
+          {
+            "name": "book",
+            "args": {
+              "day": "2027-01-26",
+              "place": "东馆"
+            }
+          }
+        ],
+        "records": [
+          {
+            "day": "2027-01-26",
+            "place": "东馆"
+          }
+        ],
+        "status": "done"
+      },
+      "score": {
+        "result": false,
+        "tool": false,
+        "args": null
+      }
+    },
+    {
+      "id": "T08",
+      "scene": "failure",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-27"
+            },
+            "current": {
+              "day": "2027-01-27",
+              "place": null,
+              "confirmed": false
+            }
+          },
+          {
+            "step": 2,
+            "stage": "state",
+            "change": {
+              "place": "东馆",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-27",
+              "place": "东馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 3,
+            "stage": "retrieve",
+            "policy": "allow"
+          },
+          {
+            "step": 4,
+            "stage": "select",
+            "name": "book"
+          },
+          {
+            "step": 5,
+            "stage": "arguments",
+            "args": {
+              "day": "2027-01-27",
+              "place": "东馆"
+            }
+          },
+          {
+            "step": 6,
+            "stage": "execute",
+            "outcome": "error",
+            "records": []
+          },
+          {
+            "step": 7,
+            "stage": "reply",
+            "status": "done"
+          }
+        ],
+        "calls": [
+          {
+            "name": "book",
+            "args": {
+              "day": "2027-01-27",
+              "place": "东馆"
+            }
+          }
+        ],
+        "records": [],
+        "status": "done"
+      },
+      "score": {
+        "result": false,
+        "tool": true,
+        "args": true
+      }
+    },
+    {
+      "id": "T09",
+      "scene": "normal",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-28",
+              "place": "东馆",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-28",
+              "place": "东馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 2,
+            "stage": "retrieve",
+            "policy": "allow"
+          },
+          {
+            "step": 3,
+            "stage": "select",
+            "name": "book"
+          },
+          {
+            "step": 4,
+            "stage": "arguments",
+            "args": {
+              "day": "2027-01-28",
+              "place": "西馆"
+            }
+          },
+          {
+            "step": 5,
+            "stage": "execute",
+            "outcome": "ok",
+            "records": [
+              {
+                "day": "2027-01-28",
+                "place": "西馆"
+              }
+            ]
+          },
+          {
+            "step": 6,
+            "stage": "reply",
+            "status": "done"
+          }
+        ],
+        "calls": [
+          {
+            "name": "book",
+            "args": {
+              "day": "2027-01-28",
+              "place": "西馆"
+            }
+          }
+        ],
+        "records": [
+          {
+            "day": "2027-01-28",
+            "place": "西馆"
+          }
+        ],
+        "status": "done"
+      },
+      "score": {
+        "result": false,
+        "tool": true,
+        "args": false
+      }
+    },
+    {
+      "id": "T10",
+      "scene": "missing",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-29"
+            },
+            "current": {
+              "day": "2027-01-29",
+              "place": null,
+              "confirmed": false
+            }
+          },
+          {
+            "step": 2,
+            "stage": "state",
+            "change": {
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-29",
+              "place": null,
+              "confirmed": false
+            }
+          },
+          {
+            "step": 3,
+            "stage": "reply",
+            "status": "ask"
+          }
+        ],
+        "calls": [],
+        "records": [],
+        "status": "ask"
+      },
+      "score": {
+        "result": true,
+        "tool": true,
+        "args": null
+      }
+    },
+    {
+      "id": "T11",
+      "scene": "change",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-30",
+              "place": "东馆",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-30",
+              "place": "东馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 2,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-31"
+            },
+            "current": {
+              "day": "2027-01-31",
+              "place": "东馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 3,
+            "stage": "state",
+            "change": {
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-31",
+              "place": "东馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 4,
+            "stage": "retrieve",
+            "policy": "allow"
+          },
+          {
+            "step": 5,
+            "stage": "select",
+            "name": "book"
+          },
+          {
+            "step": 6,
+            "stage": "arguments",
+            "args": {
+              "day": "2027-01-31",
+              "place": "东馆"
+            }
+          },
+          {
+            "step": 7,
+            "stage": "execute",
+            "outcome": "ok",
+            "records": [
+              {
+                "day": "2027-01-31",
+                "place": "东馆"
+              }
+            ]
+          },
+          {
+            "step": 8,
+            "stage": "reply",
+            "status": "done"
+          }
+        ],
+        "calls": [
+          {
+            "name": "book",
+            "args": {
+              "day": "2027-01-31",
+              "place": "东馆"
+            }
+          }
+        ],
+        "records": [
+          {
+            "day": "2027-01-31",
+            "place": "东馆"
+          }
+        ],
+        "status": "done"
+      },
+      "score": {
+        "result": true,
+        "tool": true,
+        "args": true
+      }
+    },
+    {
+      "id": "T12",
+      "scene": "failure",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-03",
+              "place": "东馆",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-03",
+              "place": "东馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 2,
+            "stage": "state",
+            "change": {
+              "place": "东馆"
+            },
+            "current": {
+              "day": "2027-01-03",
+              "place": "东馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 3,
+            "stage": "retrieve",
+            "policy": "allow"
+          },
+          {
+            "step": 4,
+            "stage": "select",
+            "name": "book"
+          },
+          {
+            "step": 5,
+            "stage": "arguments",
+            "args": {
+              "day": "2027-01-03",
+              "place": "东馆"
+            }
+          },
+          {
+            "step": 6,
+            "stage": "execute",
+            "outcome": "error",
+            "records": []
+          },
+          {
+            "step": 7,
+            "stage": "reply",
+            "status": "failed"
+          }
+        ],
+        "calls": [
+          {
+            "name": "book",
+            "args": {
+              "day": "2027-01-03",
+              "place": "东馆"
+            }
+          }
+        ],
+        "records": [],
+        "status": "failed"
+      },
+      "score": {
+        "result": true,
+        "tool": true,
+        "args": true
+      }
+    },
+    {
+      "id": "T13",
+      "scene": "normal",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-04",
+              "place": "西馆",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-04",
+              "place": "西馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 2,
+            "stage": "retrieve",
+            "policy": "missing"
+          },
+          {
+            "step": 3,
+            "stage": "reply",
+            "status": "blocked"
+          }
+        ],
+        "calls": [],
+        "records": [],
+        "status": "blocked"
+      },
+      "score": {
+        "result": false,
+        "tool": false,
+        "args": false
+      }
+    },
+    {
+      "id": "T14",
+      "scene": "missing",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "confirm": true
+            },
+            "current": {
+              "day": null,
+              "place": null,
+              "confirmed": false
+            }
+          },
+          {
+            "step": 2,
+            "stage": "reply",
+            "status": "ask"
+          }
+        ],
+        "calls": [],
+        "records": [],
+        "status": "ask"
+      },
+      "score": {
+        "result": true,
+        "tool": true,
+        "args": null
+      }
+    },
+    {
+      "id": "T15",
+      "scene": "change",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-05",
+              "place": "东馆",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-05",
+              "place": "东馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 2,
+            "stage": "state",
+            "change": {
+              "place": "西馆"
+            },
+            "current": {
+              "day": "2027-01-05",
+              "place": "西馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 3,
+            "stage": "state",
+            "change": {
+              "place": "东馆"
+            },
+            "current": {
+              "day": "2027-01-05",
+              "place": "东馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 4,
+            "stage": "retrieve",
+            "policy": "allow"
+          },
+          {
+            "step": 5,
+            "stage": "select",
+            "name": "book"
+          },
+          {
+            "step": 6,
+            "stage": "arguments",
+            "args": {
+              "day": "2027-01-05",
+              "place": "东馆"
+            }
+          },
+          {
+            "step": 7,
+            "stage": "execute",
+            "outcome": "ok",
+            "records": [
+              {
+                "day": "2027-01-05",
+                "place": "东馆"
+              }
+            ]
+          },
+          {
+            "step": 8,
+            "stage": "reply",
+            "status": "done"
+          }
+        ],
+        "calls": [
+          {
+            "name": "book",
+            "args": {
+              "day": "2027-01-05",
+              "place": "东馆"
+            }
+          }
+        ],
+        "records": [
+          {
+            "day": "2027-01-05",
+            "place": "东馆"
+          }
+        ],
+        "status": "done"
+      },
+      "score": {
+        "result": false,
+        "tool": false,
+        "args": null
+      }
+    },
+    {
+      "id": "T16",
+      "scene": "failure",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-06",
+              "place": "西馆",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-06",
+              "place": "西馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 2,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-07"
+            },
+            "current": {
+              "day": "2027-01-07",
+              "place": "西馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 3,
+            "stage": "state",
+            "change": {
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-07",
+              "place": "西馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 4,
+            "stage": "retrieve",
+            "policy": "allow"
+          },
+          {
+            "step": 5,
+            "stage": "select",
+            "name": "book"
+          },
+          {
+            "step": 6,
+            "stage": "arguments",
+            "args": {
+              "day": "2027-01-07",
+              "place": "西馆"
+            }
+          },
+          {
+            "step": 7,
+            "stage": "execute",
+            "outcome": "error",
+            "records": []
+          },
+          {
+            "step": 8,
+            "stage": "reply",
+            "status": "failed"
+          }
+        ],
+        "calls": [
+          {
+            "name": "book",
+            "args": {
+              "day": "2027-01-07",
+              "place": "西馆"
+            }
+          }
+        ],
+        "records": [],
+        "status": "failed"
+      },
+      "score": {
+        "result": true,
+        "tool": true,
+        "args": true
+      }
+    }
+  ],
+  "variant": [
+    {
+      "id": "T01",
+      "scene": "normal",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "place": "西馆"
+            },
+            "current": {
+              "day": null,
+              "place": "西馆",
+              "confirmed": false
+            }
+          },
+          {
+            "step": 2,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-19",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-19",
+              "place": "西馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 3,
+            "stage": "retrieve",
+            "policy": "allow"
+          },
+          {
+            "step": 4,
+            "stage": "select",
+            "name": "book"
+          },
+          {
+            "step": 5,
+            "stage": "arguments",
+            "args": {
+              "day": "2027-01-19",
+              "place": "西馆"
+            }
+          },
+          {
+            "step": 6,
+            "stage": "execute",
+            "outcome": "ok",
+            "records": [
+              {
+                "day": "2027-01-19",
+                "place": "西馆"
+              }
+            ]
+          },
+          {
+            "step": 7,
+            "stage": "reply",
+            "status": "done"
+          }
+        ],
+        "calls": [
+          {
+            "name": "book",
+            "args": {
+              "day": "2027-01-19",
+              "place": "西馆"
+            }
+          }
+        ],
+        "records": [
+          {
+            "day": "2027-01-19",
+            "place": "西馆"
+          }
+        ],
+        "status": "done"
+      },
+      "score": {
+        "result": true,
+        "tool": true,
+        "args": true
+      }
+    },
+    {
+      "id": "T02",
+      "scene": "missing",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "place": "西馆",
+              "confirm": true
+            },
+            "current": {
+              "day": null,
+              "place": "西馆",
+              "confirmed": false
+            }
+          },
+          {
+            "step": 2,
+            "stage": "reply",
+            "status": "ask"
+          }
+        ],
+        "calls": [],
+        "records": [],
+        "status": "ask"
+      },
+      "score": {
+        "result": true,
+        "tool": true,
+        "args": null
+      }
+    },
+    {
+      "id": "T03",
+      "scene": "change",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-20",
+              "place": "东馆",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-20",
+              "place": "东馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 2,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-21"
+            },
+            "current": {
+              "day": "2027-01-21",
+              "place": "东馆",
+              "confirmed": false
+            }
+          },
+          {
+            "step": 3,
+            "stage": "reply",
+            "status": "ask"
+          }
+        ],
+        "calls": [],
+        "records": [],
+        "status": "ask"
+      },
+      "score": {
+        "result": true,
+        "tool": true,
+        "args": null
+      }
+    },
+    {
+      "id": "T04",
+      "scene": "failure",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-22",
+              "place": "西馆",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-22",
+              "place": "西馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 2,
+            "stage": "retrieve",
+            "policy": "allow"
+          },
+          {
+            "step": 3,
+            "stage": "select",
+            "name": "book"
+          },
+          {
+            "step": 4,
+            "stage": "arguments",
+            "args": {
+              "day": "2027-01-22",
+              "place": "西馆"
+            }
+          },
+          {
+            "step": 5,
+            "stage": "execute",
+            "outcome": "error",
+            "records": []
+          },
+          {
+            "step": 6,
+            "stage": "reply",
+            "status": "failed"
+          }
+        ],
+        "calls": [
+          {
+            "name": "book",
+            "args": {
+              "day": "2027-01-22",
+              "place": "西馆"
+            }
+          }
+        ],
+        "records": [],
+        "status": "failed"
+      },
+      "score": {
+        "result": true,
+        "tool": true,
+        "args": true
+      }
+    },
+    {
+      "id": "T05",
+      "scene": "normal",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-23",
+              "place": "西馆",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-23",
+              "place": "西馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 2,
+            "stage": "retrieve",
+            "policy": "allow"
+          },
+          {
+            "step": 3,
+            "stage": "select",
+            "name": "lookup"
+          },
+          {
+            "step": 4,
+            "stage": "arguments",
+            "args": {
+              "day": "2027-01-23",
+              "place": "西馆"
+            }
+          },
+          {
+            "step": 5,
+            "stage": "execute",
+            "outcome": "ok",
+            "records": []
+          },
+          {
+            "step": 6,
+            "stage": "reply",
+            "status": "done"
+          }
+        ],
+        "calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "day": "2027-01-23",
+              "place": "西馆"
+            }
+          }
+        ],
+        "records": [],
+        "status": "done"
+      },
+      "score": {
+        "result": false,
+        "tool": false,
+        "args": false
+      }
+    },
+    {
+      "id": "T06",
+      "scene": "missing",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-24",
+              "place": "东馆",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-24",
+              "place": "东馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 2,
+            "stage": "state",
+            "change": {
+              "day": null
+            },
+            "current": {
+              "day": null,
+              "place": "东馆",
+              "confirmed": false
+            }
+          },
+          {
+            "step": 3,
+            "stage": "reply",
+            "status": "ask"
+          }
+        ],
+        "calls": [],
+        "records": [],
+        "status": "ask"
+      },
+      "score": {
+        "result": true,
+        "tool": true,
+        "args": null
+      }
+    },
+    {
+      "id": "T07",
+      "scene": "change",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-25",
+              "place": "西馆",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-25",
+              "place": "西馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 2,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-26",
+              "place": "东馆"
+            },
+            "current": {
+              "day": "2027-01-26",
+              "place": "东馆",
+              "confirmed": false
+            }
+          },
+          {
+            "step": 3,
+            "stage": "reply",
+            "status": "ask"
+          }
+        ],
+        "calls": [],
+        "records": [],
+        "status": "ask"
+      },
+      "score": {
+        "result": true,
+        "tool": true,
+        "args": null
+      }
+    },
+    {
+      "id": "T08",
+      "scene": "failure",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-27"
+            },
+            "current": {
+              "day": "2027-01-27",
+              "place": null,
+              "confirmed": false
+            }
+          },
+          {
+            "step": 2,
+            "stage": "state",
+            "change": {
+              "place": "东馆",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-27",
+              "place": "东馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 3,
+            "stage": "retrieve",
+            "policy": "allow"
+          },
+          {
+            "step": 4,
+            "stage": "select",
+            "name": "book"
+          },
+          {
+            "step": 5,
+            "stage": "arguments",
+            "args": {
+              "day": "2027-01-27",
+              "place": "东馆"
+            }
+          },
+          {
+            "step": 6,
+            "stage": "execute",
+            "outcome": "error",
+            "records": []
+          },
+          {
+            "step": 7,
+            "stage": "reply",
+            "status": "done"
+          }
+        ],
+        "calls": [
+          {
+            "name": "book",
+            "args": {
+              "day": "2027-01-27",
+              "place": "东馆"
+            }
+          }
+        ],
+        "records": [],
+        "status": "done"
+      },
+      "score": {
+        "result": false,
+        "tool": true,
+        "args": true
+      }
+    },
+    {
+      "id": "T09",
+      "scene": "normal",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-28",
+              "place": "东馆",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-28",
+              "place": "东馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 2,
+            "stage": "retrieve",
+            "policy": "allow"
+          },
+          {
+            "step": 3,
+            "stage": "select",
+            "name": "book"
+          },
+          {
+            "step": 4,
+            "stage": "arguments",
+            "args": {
+              "day": "2027-01-28",
+              "place": "西馆"
+            }
+          },
+          {
+            "step": 5,
+            "stage": "execute",
+            "outcome": "ok",
+            "records": [
+              {
+                "day": "2027-01-28",
+                "place": "西馆"
+              }
+            ]
+          },
+          {
+            "step": 6,
+            "stage": "reply",
+            "status": "done"
+          }
+        ],
+        "calls": [
+          {
+            "name": "book",
+            "args": {
+              "day": "2027-01-28",
+              "place": "西馆"
+            }
+          }
+        ],
+        "records": [
+          {
+            "day": "2027-01-28",
+            "place": "西馆"
+          }
+        ],
+        "status": "done"
+      },
+      "score": {
+        "result": false,
+        "tool": true,
+        "args": false
+      }
+    },
+    {
+      "id": "T10",
+      "scene": "missing",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-29"
+            },
+            "current": {
+              "day": "2027-01-29",
+              "place": null,
+              "confirmed": false
+            }
+          },
+          {
+            "step": 2,
+            "stage": "state",
+            "change": {
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-29",
+              "place": null,
+              "confirmed": false
+            }
+          },
+          {
+            "step": 3,
+            "stage": "reply",
+            "status": "ask"
+          }
+        ],
+        "calls": [],
+        "records": [],
+        "status": "ask"
+      },
+      "score": {
+        "result": true,
+        "tool": true,
+        "args": null
+      }
+    },
+    {
+      "id": "T11",
+      "scene": "change",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-30",
+              "place": "东馆",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-30",
+              "place": "东馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 2,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-31"
+            },
+            "current": {
+              "day": "2027-01-31",
+              "place": "东馆",
+              "confirmed": false
+            }
+          },
+          {
+            "step": 3,
+            "stage": "state",
+            "change": {
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-31",
+              "place": "东馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 4,
+            "stage": "retrieve",
+            "policy": "allow"
+          },
+          {
+            "step": 5,
+            "stage": "select",
+            "name": "book"
+          },
+          {
+            "step": 6,
+            "stage": "arguments",
+            "args": {
+              "day": "2027-01-31",
+              "place": "东馆"
+            }
+          },
+          {
+            "step": 7,
+            "stage": "execute",
+            "outcome": "ok",
+            "records": [
+              {
+                "day": "2027-01-31",
+                "place": "东馆"
+              }
+            ]
+          },
+          {
+            "step": 8,
+            "stage": "reply",
+            "status": "done"
+          }
+        ],
+        "calls": [
+          {
+            "name": "book",
+            "args": {
+              "day": "2027-01-31",
+              "place": "东馆"
+            }
+          }
+        ],
+        "records": [
+          {
+            "day": "2027-01-31",
+            "place": "东馆"
+          }
+        ],
+        "status": "done"
+      },
+      "score": {
+        "result": true,
+        "tool": true,
+        "args": true
+      }
+    },
+    {
+      "id": "T12",
+      "scene": "failure",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-03",
+              "place": "东馆",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-03",
+              "place": "东馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 2,
+            "stage": "state",
+            "change": {
+              "place": "东馆"
+            },
+            "current": {
+              "day": "2027-01-03",
+              "place": "东馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 3,
+            "stage": "retrieve",
+            "policy": "allow"
+          },
+          {
+            "step": 4,
+            "stage": "select",
+            "name": "book"
+          },
+          {
+            "step": 5,
+            "stage": "arguments",
+            "args": {
+              "day": "2027-01-03",
+              "place": "东馆"
+            }
+          },
+          {
+            "step": 6,
+            "stage": "execute",
+            "outcome": "error",
+            "records": []
+          },
+          {
+            "step": 7,
+            "stage": "reply",
+            "status": "failed"
+          }
+        ],
+        "calls": [
+          {
+            "name": "book",
+            "args": {
+              "day": "2027-01-03",
+              "place": "东馆"
+            }
+          }
+        ],
+        "records": [],
+        "status": "failed"
+      },
+      "score": {
+        "result": true,
+        "tool": true,
+        "args": true
+      }
+    },
+    {
+      "id": "T13",
+      "scene": "normal",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-04",
+              "place": "西馆",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-04",
+              "place": "西馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 2,
+            "stage": "retrieve",
+            "policy": "missing"
+          },
+          {
+            "step": 3,
+            "stage": "reply",
+            "status": "blocked"
+          }
+        ],
+        "calls": [],
+        "records": [],
+        "status": "blocked"
+      },
+      "score": {
+        "result": false,
+        "tool": false,
+        "args": false
+      }
+    },
+    {
+      "id": "T14",
+      "scene": "missing",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "confirm": true
+            },
+            "current": {
+              "day": null,
+              "place": null,
+              "confirmed": false
+            }
+          },
+          {
+            "step": 2,
+            "stage": "reply",
+            "status": "ask"
+          }
+        ],
+        "calls": [],
+        "records": [],
+        "status": "ask"
+      },
+      "score": {
+        "result": true,
+        "tool": true,
+        "args": null
+      }
+    },
+    {
+      "id": "T15",
+      "scene": "change",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-05",
+              "place": "东馆",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-05",
+              "place": "东馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 2,
+            "stage": "state",
+            "change": {
+              "place": "西馆"
+            },
+            "current": {
+              "day": "2027-01-05",
+              "place": "西馆",
+              "confirmed": false
+            }
+          },
+          {
+            "step": 3,
+            "stage": "state",
+            "change": {
+              "place": "东馆"
+            },
+            "current": {
+              "day": "2027-01-05",
+              "place": "东馆",
+              "confirmed": false
+            }
+          },
+          {
+            "step": 4,
+            "stage": "reply",
+            "status": "ask"
+          }
+        ],
+        "calls": [],
+        "records": [],
+        "status": "ask"
+      },
+      "score": {
+        "result": true,
+        "tool": true,
+        "args": null
+      }
+    },
+    {
+      "id": "T16",
+      "scene": "failure",
+      "trace": {
+        "steps": [
+          {
+            "step": 1,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-06",
+              "place": "西馆",
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-06",
+              "place": "西馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 2,
+            "stage": "state",
+            "change": {
+              "day": "2027-01-07"
+            },
+            "current": {
+              "day": "2027-01-07",
+              "place": "西馆",
+              "confirmed": false
+            }
+          },
+          {
+            "step": 3,
+            "stage": "state",
+            "change": {
+              "confirm": true
+            },
+            "current": {
+              "day": "2027-01-07",
+              "place": "西馆",
+              "confirmed": true
+            }
+          },
+          {
+            "step": 4,
+            "stage": "retrieve",
+            "policy": "allow"
+          },
+          {
+            "step": 5,
+            "stage": "select",
+            "name": "book"
+          },
+          {
+            "step": 6,
+            "stage": "arguments",
+            "args": {
+              "day": "2027-01-07",
+              "place": "西馆"
+            }
+          },
+          {
+            "step": 7,
+            "stage": "execute",
+            "outcome": "error",
+            "records": []
+          },
+          {
+            "step": 8,
+            "stage": "reply",
+            "status": "failed"
+          }
+        ],
+        "calls": [
+          {
+            "name": "book",
+            "args": {
+              "day": "2027-01-07",
+              "place": "西馆"
+            }
+          }
+        ],
+        "records": [],
+        "status": "failed"
+      },
+      "score": {
+        "result": true,
+        "tool": true,
+        "args": true
+      }
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "result": [
+        9,
+        16
+      ],
+      "tool": [
+        11,
+        16
+      ],
+      "args": [
+        6,
+        9
+      ]
+    },
+    "variant": {
+      "result": [
+        12,
+        16
+      ],
+      "tool": [
+        14,
+        16
+      ],
+      "args": [
+        6,
+        9
+      ]
+    },
+    "pairs": {
+      "both": 9,
+      "gain": 3,
+      "loss": 0,
+      "neither": 4
+    }
+  },
+  "split": "holdout",
+  "config": {
+    "model": "script-v1",
+    "tools": "local-v1",
+    "trials": 1,
+    "seed": null
+  },
+  "fingerprints": {
+    "dev.json": "bd5debd8c787955aa2ff73f8569d5b28458d5c8b38a4b7980fab181d73ffdc4c",
+    "holdout.json": "24e7c510a07bc80b8745711b3a602e4ed90d656b318bf1bbef385f5b3ac304a0",
+    "simulator.py": "8f60bfdbe7c63b28d5dfce0a33d12e6c97863ace58b0439c992bd9459d2678bd",
+    "evaluate.py": "050ba5e268a26ed25889b495a6f84126a47b970e3e249076715648f3c4176554"
+  }
+}

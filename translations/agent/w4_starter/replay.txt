@@ -1,0 +1,3 @@
+{"phase": "lost", "observed": "timeout", "count": 1}
+{"phase": "retry", "observed": 201, "body": {"booking_id": "69957b77c7bf44738a424fcccf46928b", "day": "2026-12-30", "place": "东馆", "people": 3}, "count": 1}
+重放通过

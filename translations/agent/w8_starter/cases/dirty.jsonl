@@ -1,0 +1,5 @@
+{"run":"A","id":"1","status":"error"}
+{
+null
+{"run":"A","id":"1","status":"ok"}
+{"run":"A","id":"2","status":"error","error":"timeout"}

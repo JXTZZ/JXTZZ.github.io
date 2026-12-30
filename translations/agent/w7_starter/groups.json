@@ -1,0 +1,32 @@
+[
+  {
+    "id": "G1",
+    "query": {"day": "2027-01-18", "place": "东馆"},
+    "candidates": [
+      {"id":"a","action":{"name":"room_status","arguments":{"day":"2027-01-18","place":"东馆"}},"answer":true},
+      {"id":"b","action":{"name":"room_status","arguments":{"day":"2027-01-18","place":"西馆"}},"answer":true},
+      {"id":"c","action":null,"answer":true},
+      {"id":"d","action":{"name":"room_status","arguments":{"day":"2027-01-18","place":"东馆"}},"answer":false}
+    ]
+  },
+  {
+    "id": "G2",
+    "query": {"day": "2027-01-19", "place": "西馆"},
+    "candidates": [
+      {"id":"a","action":{"name":"room_status","arguments":{"day":"2027-01-19","place":"西馆"}},"answer":false},
+      {"id":"b","action":{"name":"room_status","arguments":{"day":"2027-01-19","place":"西馆"}},"answer":true},
+      {"id":"c","action":null,"answer":false},
+      {"id":"d","action":{"name":"room_status","arguments":{"day":"2027-01-19","place":"东馆"}},"answer":true}
+    ]
+  },
+  {
+    "id": "G3",
+    "query": {"day": "2027-01-20", "place": "东馆"},
+    "candidates": [
+      {"id":"a","action":{"name":"room_status","arguments":{"day":"2027-01-20","place":"西馆"}},"answer":true},
+      {"id":"b","action":{"name":"room_check","arguments":{"day":"2027-01-20","place":"东馆"}},"answer":true},
+      {"id":"c","action":null,"answer":true},
+      {"id":"d","action":{"name":"room_status","arguments":{"day":"2027-01-21","place":"东馆"}},"answer":false}
+    ]
+  }
+]

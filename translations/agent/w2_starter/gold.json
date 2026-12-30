@@ -1,0 +1,50 @@
+{
+  "Q01": {
+    "pid": "P08",
+    "answer": "30天"
+  },
+  "Q02": {
+    "pid": "P03",
+    "answer": "2次"
+  },
+  "Q03": {
+    "pid": "P06",
+    "answer": "20元"
+  },
+  "Q04": {
+    "pid": "P10",
+    "answer": "7天"
+  },
+  "Q05": {
+    "pid": "P02",
+    "answer": "2小时"
+  },
+  "Q06": {
+    "pid": "P09",
+    "answer": "15分钟"
+  },
+  "Q07": {
+    "pid": "P04",
+    "answer": "每页0.5元"
+  },
+  "Q08": {
+    "pid": "P01",
+    "answer": "2台"
+  },
+  "Q09": {
+    "pid": "P07",
+    "answer": "24小时"
+  },
+  "Q10": {
+    "pid": null,
+    "answer": null
+  },
+  "Q11": {
+    "pid": null,
+    "answer": null
+  },
+  "Q12": {
+    "pid": null,
+    "answer": null
+  }
+}

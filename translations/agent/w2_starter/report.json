@@ -1,0 +1,174 @@
+{
+  "rows": [
+    {
+      "id": "Q01",
+      "question": "普通图书的借期是多少？",
+      "top3": [
+        "P08",
+        "P06",
+        "P03"
+      ],
+      "status": "answered",
+      "pid": "P08",
+      "quote": "借期：30天",
+      "answer": "30天",
+      "source": "mock"
+    },
+    {
+      "id": "Q02",
+      "question": "教师图书的续借次数是多少？",
+      "top3": [
+        "P03",
+        "P08",
+        "P06"
+      ],
+      "status": "answered",
+      "pid": "P03",
+      "quote": "续借次数：2次",
+      "answer": "2次",
+      "source": "mock"
+    },
+    {
+      "id": "Q03",
+      "question": "普通图书的费用上限是多少？",
+      "top3": [
+        "P06",
+        "P08",
+        "P10"
+      ],
+      "status": "answered",
+      "pid": "P06",
+      "quote": "费用上限：20元",
+      "answer": "20元",
+      "source": "mock"
+    },
+    {
+      "id": "Q04",
+      "question": "电子图书的离线阅读期限是多少？",
+      "top3": [
+        "P10",
+        "P03",
+        "P08"
+      ],
+      "status": "answered",
+      "pid": "P10",
+      "quote": "离线阅读期限：7天",
+      "answer": "7天",
+      "source": "mock"
+    },
+    {
+      "id": "Q05",
+      "question": "研讨室的预约时长是多少？",
+      "top3": [
+        "P02",
+        "P09"
+      ],
+      "status": "answered",
+      "pid": "P02",
+      "quote": "预约时长：2小时",
+      "answer": "2小时",
+      "source": "mock"
+    },
+    {
+      "id": "Q06",
+      "question": "研讨室的迟到保留时间是多少？",
+      "top3": [
+        "P09",
+        "P05",
+        "P02"
+      ],
+      "status": "answered",
+      "pid": "P09",
+      "quote": "迟到保留时间：15分钟",
+      "answer": "15分钟",
+      "source": "mock"
+    },
+    {
+      "id": "Q07",
+      "question": "打印服务的彩色单价是多少？",
+      "top3": [
+        "P04"
+      ],
+      "status": "answered",
+      "pid": "P04",
+      "quote": "彩色单价：每页0.5元",
+      "answer": "每页0.5元",
+      "source": "mock"
+    },
+    {
+      "id": "Q08",
+      "question": "vpn的设备上限是多少？",
+      "top3": [
+        "P01",
+        "P07",
+        "P06"
+      ],
+      "status": "answered",
+      "pid": "P01",
+      "quote": "设备上限：2台",
+      "answer": "2台",
+      "source": "mock"
+    },
+    {
+      "id": "Q09",
+      "question": "访客 WiFi 的密码有效期是多少？",
+      "top3": [
+        "P07",
+        "P01"
+      ],
+      "status": "answered",
+      "pid": "P07",
+      "quote": "密码有效期：24小时",
+      "answer": "24小时",
+      "source": "mock"
+    },
+    {
+      "id": "Q10",
+      "question": "普通图书的押金是多少？",
+      "top3": [
+        "P08",
+        "P06",
+        "P03"
+      ],
+      "status": "insufficient",
+      "pid": null,
+      "quote": null,
+      "answer": "资料不足，无法确认。",
+      "source": "mock"
+    },
+    {
+      "id": "Q11",
+      "question": "研讨室的取消费用是多少？",
+      "top3": [
+        "P02",
+        "P09",
+        "P06"
+      ],
+      "status": "insufficient",
+      "pid": null,
+      "quote": null,
+      "answer": "资料不足，无法确认。",
+      "source": "mock"
+    },
+    {
+      "id": "Q12",
+      "question": "打印服务的退款期限是多少？",
+      "top3": [
+        "P04",
+        "P10"
+      ],
+      "status": "insufficient",
+      "pid": null,
+      "quote": null,
+      "answer": "资料不足，无法确认。",
+      "source": "mock"
+    }
+  ],
+  "metrics": {
+    "answerable": 9,
+    "hit": 9,
+    "correct": 9,
+    "unanswerable": 3,
+    "abstained": 3
+  }
+}

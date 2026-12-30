@@ -1,0 +1,91 @@
+[
+  {
+    "id": "direct",
+    "question": "你能做什么？",
+    "script": [
+      {"response": {"type": "answer", "text": "我可以查询商品库存和估算运费。"}}
+    ]
+  },
+  {
+    "id": "clarify",
+    "question": "帮我查一下库存。",
+    "script": [
+      {"response": {"type": "clarify", "text": "请提供商品 SKU。"}}
+    ]
+  },
+  {
+    "id": "inventory",
+    "question": "A100 有多少库存？",
+    "script": [
+      {"response": {"type": "tool_call", "id": "inv-1", "name": "get_inventory", "arguments": {"sku": "A100"}}},
+      {
+        "after_result": {"call_id": "inv-1", "ok": true, "data": {"sku": "A100", "stock": 5, "unit_weight_g": 750}},
+        "response": {"type": "answer", "text": "A100 现有 5 件。"}
+      }
+    ]
+  },
+  {
+    "id": "shipping",
+    "question": "发往 local 的 500 克包裹要多少钱？",
+    "script": [
+      {"response": {"type": "tool_call", "id": "ship-1", "name": "quote_shipping", "arguments": {"destination": "local", "weight_g": 500}}},
+      {
+        "after_result": {"call_id": "ship-1", "ok": true, "data": {"currency": "CNY", "fee_fen": 600}},
+        "response": {"type": "answer", "text": "运费为 6 元。"}
+      }
+    ]
+  },
+  {
+    "id": "two_step",
+    "question": "A100 有两件的话，发往 remote 多少钱？",
+    "script": [
+      {"response": {"type": "tool_call", "id": "inv-1", "name": "get_inventory", "arguments": {"sku": "A100"}}},
+      {
+        "after_result": {"call_id": "inv-1", "ok": true, "data": {"sku": "A100", "stock": 5, "unit_weight_g": 750}},
+        "response": {"type": "tool_call", "id": "ship-1", "name": "quote_shipping", "arguments": {"destination": "remote", "weight_g": 1500}}
+      },
+      {
+        "after_result": {"call_id": "ship-1", "ok": true, "data": {"currency": "CNY", "fee_fen": 1400}},
+        "response": {"type": "answer", "text": "库存足够，两件共 1500 克，运费为 14 元。"}
+      }
+    ]
+  },
+  {
+    "id": "unknown_tool",
+    "question": "查一下 A100。",
+    "script": [
+      {"response": {"type": "tool_call", "id": "unknown-1", "name": "find_product", "arguments": {"sku": "A100"}}},
+      {"response": {"type": "answer", "text": "这次未查到库存。"}}
+    ]
+  },
+  {
+    "id": "bad_args",
+    "question": "帮我估算 local 的运费。",
+    "script": [
+      {"response": {"type": "tool_call", "id": "bad-1", "name": "quote_shipping", "arguments": {"destination": "local", "weight_g": "750"}}},
+      {"response": {"type": "clarify", "text": "请给出包裹的实际克重。"}}
+    ]
+  },
+  {
+    "id": "step_limit",
+    "question": "帮我确认 A100 的库存。",
+    "script": [
+      {"response": {"type": "tool_call", "id": "limit-1", "name": "get_inventory", "arguments": {"sku": "A100"}}},
+      {"response": {"type": "tool_call", "id": "limit-2", "name": "get_inventory", "arguments": {"sku": "A100"}}},
+      {"response": {"type": "tool_call", "id": "limit-3", "name": "get_inventory", "arguments": {"sku": "A100"}}},
+      {"response": {"type": "tool_call", "id": "limit-4", "name": "get_inventory", "arguments": {"sku": "A100"}}},
+      {"response": {"type": "answer", "text": "这条第 5 步的响应不应被消费。"}}
+    ]
+  },
+  {
+    "id": "out_of_stock",
+    "question": "B200 有两件的话，发往 remote 多少钱？",
+    "script": [
+      {"response": {"type": "tool_call", "id": "inv-1", "name": "get_inventory", "arguments": {"sku": "B200"}}},
+      {
+        "after_result": {"call_id": "inv-1", "ok": true, "data": {"sku": "B200", "stock": 0, "unit_weight_g": 400}},
+        "response": {"type": "answer", "text": "B200 库存为 0，无法按两件报价。"}
+      }
+    ]
+  }
+]
