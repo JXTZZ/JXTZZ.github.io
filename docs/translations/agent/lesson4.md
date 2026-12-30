@@ -462,4 +462,4 @@ w4_starter/
 
 ---
 
-[上一课　多轮状态与上下文](lesson3.md) · [课程概览](index.md)
+[上一课　多轮状态与上下文](lesson3.md) · [课程概览](index.md) · [下一课　Agent 评测与受控对照](lesson5.md)

@@ -33,6 +33,8 @@ hide: [navigation, toc, footer]
 
 <a class="course-chapter" href="lesson4/"><span class="course-chapter__number">04</span><span class="course-chapter__title">API 超时、重试与幂等</span></a>
 
+<a class="course-chapter" href="lesson5/"><span class="course-chapter__number">05</span><span class="course-chapter__title">Agent 评测与受控对照</span></a>
+
 </div>
 
 ## 怎样使用配套代码

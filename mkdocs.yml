@@ -82,6 +82,7 @@ nav:
       - 第 2 课 · RAG、BM25 与引用: translations/agent/lesson2.md
       - 第 3 课 · 多轮状态与上下文: translations/agent/lesson3.md
       - 第 4 课 · API 超时、重试与幂等: translations/agent/lesson4.md
+      - 第 5 课 · Agent 评测与受控对照: translations/agent/lesson5.md
     - 机器人操作 · 中文讲义:
       - translations/robotic-manipulation/index.md
       - 全书目录与前言: translations/robotic-manipulation/preface.md

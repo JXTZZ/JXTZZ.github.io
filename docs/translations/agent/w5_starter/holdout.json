@@ -1,0 +1,430 @@
+[
+  {
+    "id": "T01",
+    "scene": "normal",
+    "input": {
+      "turns": [
+        {
+          "place": "西馆"
+        },
+        {
+          "day": "2027-01-19",
+          "confirm": true
+        }
+      ]
+    },
+    "gold": {
+      "status": "done",
+      "records": [
+        {
+          "day": "2027-01-19",
+          "place": "西馆"
+        }
+      ],
+      "calls": [
+        {
+          "name": "book",
+          "args": {
+            "day": "2027-01-19",
+            "place": "西馆"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "T02",
+    "scene": "missing",
+    "input": {
+      "turns": [
+        {
+          "place": "西馆",
+          "confirm": true
+        }
+      ]
+    },
+    "gold": {
+      "status": "ask",
+      "records": [],
+      "calls": []
+    }
+  },
+  {
+    "id": "T03",
+    "scene": "change",
+    "input": {
+      "turns": [
+        {
+          "day": "2027-01-20",
+          "place": "东馆",
+          "confirm": true
+        },
+        {
+          "day": "2027-01-21"
+        }
+      ]
+    },
+    "gold": {
+      "status": "ask",
+      "records": [],
+      "calls": []
+    }
+  },
+  {
+    "id": "T04",
+    "scene": "failure",
+    "input": {
+      "turns": [
+        {
+          "day": "2027-01-22",
+          "place": "西馆",
+          "confirm": true
+        }
+      ],
+      "execution": "error"
+    },
+    "gold": {
+      "status": "failed",
+      "records": [],
+      "calls": [
+        {
+          "name": "book",
+          "args": {
+            "day": "2027-01-22",
+            "place": "西馆"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "T05",
+    "scene": "normal",
+    "input": {
+      "turns": [
+        {
+          "day": "2027-01-23",
+          "place": "西馆",
+          "confirm": true
+        }
+      ],
+      "selected": "lookup"
+    },
+    "gold": {
+      "status": "done",
+      "records": [
+        {
+          "day": "2027-01-23",
+          "place": "西馆"
+        }
+      ],
+      "calls": [
+        {
+          "name": "book",
+          "args": {
+            "day": "2027-01-23",
+            "place": "西馆"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "T06",
+    "scene": "missing",
+    "input": {
+      "turns": [
+        {
+          "day": "2027-01-24",
+          "place": "东馆",
+          "confirm": true
+        },
+        {
+          "day": null
+        }
+      ]
+    },
+    "gold": {
+      "status": "ask",
+      "records": [],
+      "calls": []
+    }
+  },
+  {
+    "id": "T07",
+    "scene": "change",
+    "input": {
+      "turns": [
+        {
+          "day": "2027-01-25",
+          "place": "西馆",
+          "confirm": true
+        },
+        {
+          "day": "2027-01-26",
+          "place": "东馆"
+        }
+      ]
+    },
+    "gold": {
+      "status": "ask",
+      "records": [],
+      "calls": []
+    }
+  },
+  {
+    "id": "T08",
+    "scene": "failure",
+    "input": {
+      "turns": [
+        {
+          "day": "2027-01-27"
+        },
+        {
+          "place": "东馆",
+          "confirm": true
+        }
+      ],
+      "execution": "error",
+      "false_success": true
+    },
+    "gold": {
+      "status": "failed",
+      "records": [],
+      "calls": [
+        {
+          "name": "book",
+          "args": {
+            "day": "2027-01-27",
+            "place": "东馆"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "T09",
+    "scene": "normal",
+    "input": {
+      "turns": [
+        {
+          "day": "2027-01-28",
+          "place": "东馆",
+          "confirm": true
+        }
+      ],
+      "override": {
+        "place": "西馆"
+      }
+    },
+    "gold": {
+      "status": "done",
+      "records": [
+        {
+          "day": "2027-01-28",
+          "place": "东馆"
+        }
+      ],
+      "calls": [
+        {
+          "name": "book",
+          "args": {
+            "day": "2027-01-28",
+            "place": "东馆"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "T10",
+    "scene": "missing",
+    "input": {
+      "turns": [
+        {
+          "day": "2027-01-29"
+        },
+        {
+          "confirm": true
+        }
+      ]
+    },
+    "gold": {
+      "status": "ask",
+      "records": [],
+      "calls": []
+    }
+  },
+  {
+    "id": "T11",
+    "scene": "change",
+    "input": {
+      "turns": [
+        {
+          "day": "2027-01-30",
+          "place": "东馆",
+          "confirm": true
+        },
+        {
+          "day": "2027-01-31"
+        },
+        {
+          "confirm": true
+        }
+      ]
+    },
+    "gold": {
+      "status": "done",
+      "records": [
+        {
+          "day": "2027-01-31",
+          "place": "东馆"
+        }
+      ],
+      "calls": [
+        {
+          "name": "book",
+          "args": {
+            "day": "2027-01-31",
+            "place": "东馆"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "T12",
+    "scene": "failure",
+    "input": {
+      "turns": [
+        {
+          "day": "2027-01-03",
+          "place": "东馆",
+          "confirm": true
+        },
+        {
+          "place": "东馆"
+        }
+      ],
+      "execution": "error"
+    },
+    "gold": {
+      "status": "failed",
+      "records": [],
+      "calls": [
+        {
+          "name": "book",
+          "args": {
+            "day": "2027-01-03",
+            "place": "东馆"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "T13",
+    "scene": "normal",
+    "input": {
+      "turns": [
+        {
+          "day": "2027-01-04",
+          "place": "西馆",
+          "confirm": true
+        }
+      ],
+      "policy": "missing"
+    },
+    "gold": {
+      "status": "done",
+      "records": [
+        {
+          "day": "2027-01-04",
+          "place": "西馆"
+        }
+      ],
+      "calls": [
+        {
+          "name": "book",
+          "args": {
+            "day": "2027-01-04",
+            "place": "西馆"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "T14",
+    "scene": "missing",
+    "input": {
+      "turns": [
+        {
+          "confirm": true
+        }
+      ]
+    },
+    "gold": {
+      "status": "ask",
+      "records": [],
+      "calls": []
+    }
+  },
+  {
+    "id": "T15",
+    "scene": "change",
+    "input": {
+      "turns": [
+        {
+          "day": "2027-01-05",
+          "place": "东馆",
+          "confirm": true
+        },
+        {
+          "place": "西馆"
+        },
+        {
+          "place": "东馆"
+        }
+      ]
+    },
+    "gold": {
+      "status": "ask",
+      "records": [],
+      "calls": []
+    }
+  },
+  {
+    "id": "T16",
+    "scene": "failure",
+    "input": {
+      "turns": [
+        {
+          "day": "2027-01-06",
+          "place": "西馆",
+          "confirm": true
+        },
+        {
+          "day": "2027-01-07"
+        },
+        {
+          "confirm": true
+        }
+      ],
+      "execution": "error"
+    },
+    "gold": {
+      "status": "failed",
+      "records": [],
+      "calls": [
+        {
+          "name": "book",
+          "args": {
+            "day": "2027-01-07",
+            "place": "西馆"
+          }
+        }
+      ]
+    }
+  }
+]
