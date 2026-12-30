@@ -527,4 +527,4 @@ labels                    目标 ID 或 -100
 
 ---
 
-[上一课　Agent 评测与受控对照](lesson5.md) · [课程概览](index.md)
+[上一课　Agent 评测与受控对照](lesson5.md) · [课程概览](index.md) · [下一课　可验证奖励、GRPO 与 DPO](lesson7.md)

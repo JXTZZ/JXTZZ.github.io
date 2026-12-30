@@ -37,6 +37,8 @@ hide: [navigation, toc, footer]
 
 <a class="course-chapter" href="lesson6/"><span class="course-chapter__number">06</span><span class="course-chapter__title">监督微调与训练标签</span></a>
 
+<a class="course-chapter" href="lesson7/"><span class="course-chapter__number">07</span><span class="course-chapter__title">可验证奖励、GRPO 与 DPO</span></a>
+
 </div>
 
 ## 怎样使用配套代码

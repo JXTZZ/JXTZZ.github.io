@@ -1,0 +1,274 @@
+{
+  "rows": [
+    {
+      "group": "G1",
+      "id": "a",
+      "trace": {
+        "id": "a",
+        "action": {
+          "name": "room_status",
+          "arguments": {
+            "day": "2027-01-18",
+            "place": "东馆"
+          }
+        },
+        "observation": {
+          "status": "ok",
+          "available": true
+        },
+        "answer": true
+      },
+      "format": 1,
+      "action_ok": true,
+      "answer_ok": true,
+      "reward": 3,
+      "advantage": 1.3471506281091268
+    },
+    {
+      "group": "G1",
+      "id": "b",
+      "trace": {
+        "id": "b",
+        "action": {
+          "name": "room_status",
+          "arguments": {
+            "day": "2027-01-18",
+            "place": "西馆"
+          }
+        },
+        "observation": {
+          "status": "ok",
+          "available": true
+        },
+        "answer": true
+      },
+      "format": 1,
+      "action_ok": false,
+      "answer_ok": false,
+      "reward": 0,
+      "advantage": -0.9622504486493763
+    },
+    {
+      "group": "G1",
+      "id": "c",
+      "trace": {
+        "id": "c",
+        "action": null,
+        "observation": {
+          "status": "skipped"
+        },
+        "answer": true
+      },
+      "format": 0,
+      "action_ok": false,
+      "answer_ok": false,
+      "reward": 0,
+      "advantage": -0.9622504486493763
+    },
+    {
+      "group": "G1",
+      "id": "d",
+      "trace": {
+        "id": "d",
+        "action": {
+          "name": "room_status",
+          "arguments": {
+            "day": "2027-01-18",
+            "place": "东馆"
+          }
+        },
+        "observation": {
+          "status": "ok",
+          "available": true
+        },
+        "answer": false
+      },
+      "format": 1,
+      "action_ok": true,
+      "answer_ok": false,
+      "reward": 2,
+      "advantage": 0.5773502691896257
+    },
+    {
+      "group": "G2",
+      "id": "a",
+      "trace": {
+        "id": "a",
+        "action": {
+          "name": "room_status",
+          "arguments": {
+            "day": "2027-01-19",
+            "place": "西馆"
+          }
+        },
+        "observation": {
+          "status": "ok",
+          "available": false
+        },
+        "answer": false
+      },
+      "format": 1,
+      "action_ok": true,
+      "answer_ok": true,
+      "reward": 3,
+      "advantage": 1.3471506281091268
+    },
+    {
+      "group": "G2",
+      "id": "b",
+      "trace": {
+        "id": "b",
+        "action": {
+          "name": "room_status",
+          "arguments": {
+            "day": "2027-01-19",
+            "place": "西馆"
+          }
+        },
+        "observation": {
+          "status": "ok",
+          "available": false
+        },
+        "answer": true
+      },
+      "format": 1,
+      "action_ok": true,
+      "answer_ok": false,
+      "reward": 2,
+      "advantage": 0.5773502691896257
+    },
+    {
+      "group": "G2",
+      "id": "c",
+      "trace": {
+        "id": "c",
+        "action": null,
+        "observation": {
+          "status": "skipped"
+        },
+        "answer": false
+      },
+      "format": 0,
+      "action_ok": false,
+      "answer_ok": false,
+      "reward": 0,
+      "advantage": -0.9622504486493763
+    },
+    {
+      "group": "G2",
+      "id": "d",
+      "trace": {
+        "id": "d",
+        "action": {
+          "name": "room_status",
+          "arguments": {
+            "day": "2027-01-19",
+            "place": "东馆"
+          }
+        },
+        "observation": {
+          "status": "ok",
+          "available": true
+        },
+        "answer": true
+      },
+      "format": 1,
+      "action_ok": false,
+      "answer_ok": false,
+      "reward": 0,
+      "advantage": -0.9622504486493763
+    },
+    {
+      "group": "G3",
+      "id": "a",
+      "trace": {
+        "id": "a",
+        "action": {
+          "name": "room_status",
+          "arguments": {
+            "day": "2027-01-20",
+            "place": "西馆"
+          }
+        },
+        "observation": {
+          "status": "ok",
+          "available": true
+        },
+        "answer": true
+      },
+      "format": 1,
+      "action_ok": false,
+      "answer_ok": false,
+      "reward": 0,
+      "advantage": 0.0
+    },
+    {
+      "group": "G3",
+      "id": "b",
+      "trace": {
+        "id": "b",
+        "action": {
+          "name": "room_check",
+          "arguments": {
+            "day": "2027-01-20",
+            "place": "东馆"
+          }
+        },
+        "observation": {
+          "status": "unknown"
+        },
+        "answer": true
+      },
+      "format": 1,
+      "action_ok": false,
+      "answer_ok": false,
+      "reward": 0,
+      "advantage": 0.0
+    },
+    {
+      "group": "G3",
+      "id": "c",
+      "trace": {
+        "id": "c",
+        "action": null,
+        "observation": {
+          "status": "skipped"
+        },
+        "answer": true
+      },
+      "format": 0,
+      "action_ok": false,
+      "answer_ok": false,
+      "reward": 0,
+      "advantage": 0.0
+    },
+    {
+      "group": "G3",
+      "id": "d",
+      "trace": {
+        "id": "d",
+        "action": {
+          "name": "room_status",
+          "arguments": {
+            "day": "2027-01-21",
+            "place": "东馆"
+          }
+        },
+        "observation": {
+          "status": "unavailable"
+        },
+        "answer": false
+      },
+      "format": 1,
+      "action_ok": false,
+      "answer_ok": false,
+      "reward": 0,
+      "advantage": 0.0
+    }
+  ],
+  "pair": {
+    "prompt": "请先调用 room_status 查询2027-01-18东馆研讨室是否可约。仅输出包含 name 和 arguments 的 JSON，arguments 含 day 和 place。",
+    "chosen": "{\"arguments\":{\"day\":\"2027-01-18\",\"place\":\"东馆\"},\"name\":\"room_status\"}",
+    "rejected": "{\"arguments\":{\"day\":\"2027-01-18\",\"place\":\"西馆\"},\"name\":\"room_status\"}"
+  }
+}
